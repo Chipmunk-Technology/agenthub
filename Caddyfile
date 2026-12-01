@@ -1,0 +1,7 @@
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:3000 {
+		# Server-Sent Events must not be buffered.
+		flush_interval -1
+	}
+}

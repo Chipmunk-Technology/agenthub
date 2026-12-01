@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* Design tokens: dark ink rail, soft grey page, white rounded cards, pastel accents. */
+@theme inline {
+  --color-ink: #1d1b31;
+  --color-ink-soft: #35324d;
+  --color-page: #f3f3f5;
+  --color-line: #ececf1;
+  --color-muted: #9494a3;
+  --color-pink: #f9c3ce;
+  --color-pink-soft: #fde6ea;
+  --color-lilac: #e4d9fb;
+  --color-cream: #fde8c3;
+  --color-sky: #cbeaf2;
+  --color-mist: #e8e8eb;
+  --color-teal: #2a9d8f;
+  --color-danger: #c0392b;
+  --font-sans: var(--font-outfit), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .card {
+    @apply rounded-[26px] bg-white p-6;
+  }
+  .tile {
+    @apply rounded-[22px] border border-line bg-white transition-colors hover:border-pink;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-line bg-white px-4 py-2.5 text-sm outline-none transition-colors placeholder:text-muted focus:border-ink;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium text-muted;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-dark {
+    @apply bg-ink text-white;
+  }
+  .btn-pink {
+    @apply bg-pink text-ink;
+  }
+  .btn-ghost {
+    @apply border border-line bg-white text-ink;
+  }
+  .btn-icon {
+    @apply inline-flex size-9 cursor-pointer items-center justify-center rounded-full bg-ink text-white transition-opacity hover:opacity-85;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium;
+  }
+  .h1 {
+    @apply text-[26px] font-semibold leading-tight tracking-tight;
+  }
+  .sub {
+    @apply mt-1 text-sm text-muted;
+  }
+
+  /* Navigation rail. On desktop the active item sits in a notch cut into the rail's right edge. */
+  .rail {
+    @apply bg-ink text-white/70;
+  }
+  .rail-item {
+    @apply flex size-11 items-center justify-center rounded-full transition-colors hover:text-white;
+  }
+  .rail-item[aria-current="page"] {
+    @apply bg-pink text-ink;
+  }
+  @media (min-width: 768px) {
+    .rail-slot[data-active="true"] {
+      position: relative;
+      align-self: stretch;
+      margin-left: 7px;
+      padding: 6px 0 6px 6px;
+      background: #fff;
+      border-radius: 999px 0 0 999px;
+    }
+    .rail-slot[data-active="true"]::before,
+    .rail-slot[data-active="true"]::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      width: 18px;
+      height: 18px;
+    }
+    .rail-slot[data-active="true"]::before {
+      bottom: 100%;
+      background: radial-gradient(circle at 0 0, transparent 17.5px, #fff 18px);
+    }
+    .rail-slot[data-active="true"]::after {
+      top: 100%;
+      background: radial-gradient(circle at 0 100%, transparent 17.5px, #fff 18px);
+    }
+  }
+
+  /* Rendered Markdown in messages and file previews. */
+  .prose-hub {
+    @apply text-sm leading-relaxed;
+  }
+  .prose-hub > * + * {
+    margin-top: 0.6em;
+  }
+  .prose-hub h1,
+  .prose-hub h2,
+  .prose-hub h3 {
+    @apply font-semibold;
+  }
+  .prose-hub ul {
+    @apply list-disc pl-5;
+  }
+  .prose-hub ol {
+    @apply list-decimal pl-5;
+  }
+  .prose-hub code {
+    @apply rounded bg-black/5 px-1 py-0.5 font-mono text-[0.85em];
+  }
+  .prose-hub pre {
+    @apply overflow-x-auto rounded-xl bg-black/5 p-3;
+  }
+  .prose-hub pre code {
+    @apply bg-transparent p-0;
+  }
+  .prose-hub a {
+    @apply underline;
+  }
+}

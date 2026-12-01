@@ -1,0 +1,73 @@
+# Production stack on a single server: docker compose --env-file .env.production up -d --build
+# Required in .env.production: DOMAIN, POSTGRES_PASSWORD, BETTER_AUTH_SECRET, ENCRYPTION_KEY.
+# Optional: ADMIN_EMAILS, SMTP_URL, EMAIL_FROM. Never set ENABLE_MOCK_PROVIDER or DEV_AUTO_LOGIN here.
+
+x-app: &app
+  build: .
+  restart: unless-stopped
+  environment:
+    DATABASE_URL: postgres://agenthub:${POSTGRES_PASSWORD}@postgres:5432/agenthub
+    BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+    BETTER_AUTH_URL: https://${DOMAIN}
+    ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+    ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+    SMTP_URL: ${SMTP_URL:-}
+    EMAIL_FROM: ${EMAIL_FROM:-}
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agenthub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: agenthub
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agenthub -d agenthub"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Applies database migrations, then exits. Web and worker wait for it.
+  migrate:
+    <<: *app
+    restart: "no"
+    command: ["npm", "run", "db:migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    <<: *app
+    command: ["npm", "run", "start"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: ["npm", "run", "worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # Terminates HTTPS (certificates are obtained automatically for DOMAIN) and forwards to the web process.
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - web
+
+volumes:
+  pgdata:
+  caddy_data:
