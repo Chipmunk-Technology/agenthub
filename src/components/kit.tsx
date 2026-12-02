@@ -36,7 +36,7 @@ export function Segmented({ items, defaultValue }: { items: { value: string; lab
 /** Progress bar with a text value, so the number never depends on colour. */
 export function ProgressBar({ value, label }: { value: number; label: string }) {
   return (
-    <Progress.Root value={value} className="space-y-1.5">
+    <Progress.Root value={value} aria-label={label} className="space-y-1.5">
       <div className="flex items-baseline justify-between text-sm">
         <Progress.Label>{label}</Progress.Label>
         <Progress.Value className="stat text-base" />
