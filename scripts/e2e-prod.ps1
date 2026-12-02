@@ -4,6 +4,9 @@ param([string]$Script = "e2e/security.ts")
 $ErrorActionPreference = "Stop"
 $env:NODE_ENV = "production"
 $env:BETTER_AUTH_URL = "http://localhost:3100"
+# Set at run time, not build time: the e2e checks that these routes see them (a route that read them at build time would answer 404).
+$env:METRICS_TOKEN = "e2e-metrics-token"
+$env:SECURITY_CONTACT = "security@example.com"
 npx next build
 if ($LASTEXITCODE -ne 0) { throw "build failed" }
 $server = Start-Process -FilePath "npx.cmd" -ArgumentList "next", "start", "-p", "3100" -PassThru -WindowStyle Hidden -RedirectStandardOutput "e2e/out/prod.log" -RedirectStandardError "e2e/out/prod.err"

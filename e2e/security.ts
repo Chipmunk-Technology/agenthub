@@ -126,6 +126,11 @@ async function main() {
 
   await page.locator('button[aria-label="登出"]').click();
   await page.waitForURL(/\/login/);
+  // Routes that read server configuration must see it at run time.
+  const metrics = await page.request.get(`${BASE}/api/metrics`, { headers: { authorization: "Bearer e2e-metrics-token" } });
+  if (metrics.status() !== 200) throw new Error(`/api/metrics answered ${metrics.status()}`);
+  if ((await page.request.get(`${BASE}/api/metrics`)).status() !== 401) throw new Error("/api/metrics must reject a request with no token");
+  if (!(await (await page.request.get(`${BASE}/.well-known/security.txt`)).text()).includes("security@example.com")) throw new Error("security.txt missing the contact");
   await page.getByRole("button", { name: "使用通行密鑰登入" }).click();
   await page.waitForURL(`${BASE}/`);
   await collect("passkey sign-in");

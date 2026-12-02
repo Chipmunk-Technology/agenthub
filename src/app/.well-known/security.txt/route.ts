@@ -2,7 +2,10 @@
  * RFC 9116 security.txt: where to report a vulnerability. Off (404) until SECURITY_CONTACT is set
  * to the address that will actually be read, for example security@example.com.
  */
-export async function GET() {
+export async function GET(request: Request) {
+  // Touching the request makes this route render per request; otherwise the environment is read once at build time.
+  const host = request.headers.get("host");
+  void host;
   const contact = process.env.SECURITY_CONTACT;
   if (!contact) return new Response("Not found", { status: 404 });
   const base = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";

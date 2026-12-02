@@ -115,9 +115,9 @@ describe("error reporting", () => {
 describe("security.txt", () => {
   it("is off until a contact is set, then names the contact and an expiry", async () => {
     delete process.env.SECURITY_CONTACT;
-    expect((await securityTxt()).status).toBe(404);
+    expect((await securityTxt(new Request("http://x/.well-known/security.txt"))).status).toBe(404);
     process.env.SECURITY_CONTACT = "security@example.com";
-    const text = await (await securityTxt()).text();
+    const text = await (await securityTxt(new Request("http://x/.well-known/security.txt"))).text();
     expect(text).toContain("Contact: mailto:security@example.com");
     expect(text).toMatch(/Expires: \d{4}-\d{2}-\d{2}T/);
     delete process.env.SECURITY_CONTACT;
