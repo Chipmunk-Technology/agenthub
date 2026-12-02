@@ -48,7 +48,7 @@
 | C2.1 ASVS 5.0 L2 逐章評估 | **未做，受阻** | 這台機器連不到存放標準全文的網站，我不引用憑記憶的條目編號；需要你提供標準文件，或在網路正常的環境重試 |
 | C2.2 威脅模型 | 未做 | |
 | C2.3 CSP、HSTS、Permissions-Policy | 已驗證（含一個已知偏離） | 正式建置的端到端測試：所有頁面零 CSP 違規。**偏離**：`script-src` 含 `'unsafe-inline'`，因為 nonce 與本專案使用的 Cache Components 不相容，SRI 方案試過會讓所有 Suspense 內容保持隱藏（見 `src/proxy.ts`）；HSTS 只在 `BETTER_AUTH_URL` 為 https 時送出 |
-| C2.4 依賴與秘密掃描 | 已寫未驗證 | CI 加入 `npm audit`（正式依賴，本機通過）、gitleaks、Trivy；Dependabot 設定。**CI 沒有跑過**。CodeQL 沒加：私有倉庫是否可用我沒有查證 |
+| C2.4 依賴與秘密掃描 | 已驗證（CI 通過） | GitHub CI 的 `security` 工作通過：`npm audit`（正式依賴，高風險以上）、gitleaks、Trivy（HIGH／CRITICAL，略過尚無修復的項目）。Dependabot 已啟用並開出升級 PR（我沒有合併）。CodeQL 沒加：私有倉庫是否可用我沒有查證 |
 | C2.5 上傳病毒掃描 | 未做 | |
 | C2.6 金鑰版本化和輪替 | 已驗證 | 單元測試：舊金鑰資料可讀、`npm run rotate-key` 重新加密、缺金鑰時明確報錯、舊格式資料仍可讀 |
 | C2.7 全面速率限制 | 未做 | |
@@ -56,11 +56,11 @@
 | C2.9 審計記錄介面和防竄改 | 未做 | |
 | C2.10 `security.txt` | 已驗證 | 設定 `SECURITY_CONTACT`（需要你提供一個真的有人讀的信箱）才啟用 |
 | C2.11 外部滲透測試 | 未做 | 需要預算和第三方 |
-| C3.1 Docker 和 CI 實際執行 | **受阻（Docker）** | 這台機器沒有安裝 Docker。CI 的 `docker` 工作會建置映像、啟動堆疊並做備份還原演練，**要第一次推送後才知道結果**。非 Docker 的 CI 步驟（型別、lint、測試、建置）已在本機等價跑過 |
+| C3.1 Docker 和 CI 實際執行 | 已驗證（在 GitHub CI 上，不是本機） | CI 的 `docker` 工作通過：映像建置成功、`web`／`worker`／`backup` 啟動、web 容器健康檢查轉為 healthy、`/api/metrics` 回 200、備份和還原演練成功（資料庫是空的，所以只證明流程，不代表資料量下的耗時）。這次實跑抓到一個真的錯誤：`/api/metrics` 與 `security.txt` 在建置時就讀了環境變數，把「未設定」固定下來，已修正並加進端到端檢查。**監控堆疊（GlitchTip、Uptime Kuma、Prometheus、Grafana）只通過 `compose config` 格式檢查，沒有真的啟動**。本機仍沒有 Docker |
 | C3.2 備份和還原演練 | 腳本已驗證；`backup` 服務未執行 | 2026-12-02 在本機用 PostgreSQL 18.7 的 `pg_dump` 和 `pg_restore` 對開發資料庫實際跑過：備份 125,707 位元組，還原到臨時資料庫並核對（23 用戶、32 Agent、45 訊息、3 個遷移）用時 2 秒，臨時資料庫已清除；沒有備份時演練以非零代碼失敗。**這個 2 秒只代表目前的少量開發資料，不是正式環境的 RTO**。`backup` 服務本身（Docker）未執行；異地複製未設定 |
 | C3.3 預備環境和部署 | 未做 | |
 | C3.4 錯誤追蹤 | 已驗證（送出端）／已寫未驗證（GlitchTip 端） | 單元測試用本機假伺服器驗證 Sentry 信封格式和不外洩查詢字串；**沒有對真正的 GlitchTip 測試** |
-| C3.5 可用性監控 | 已寫未驗證 | `/api/health` 有測試；Uptime Kuma 服務檔未執行 |
+| C3.5 可用性監控 | `/api/health` 已驗證；Uptime Kuma 未啟動 | `/api/health` 有測試，且在 CI 的容器內作為健康檢查通過；Uptime Kuma 服務檔未啟動 |
 | C3.6 指標 | 已驗證（端點）／已寫未驗證（Prometheus、Grafana） | `/api/metrics` 有測試；Prometheus、Grafana 沒有儀表板 |
 | C3.7 告警 | 部分 | 經 Uptime Kuma 的健康檢查；Prometheus 規則只顯示在其介面，沒有 Alertmanager |
 | C3.8 至 C3.12 壓力測試、降級、保留期限、功能旗標、執行手冊 | 只有執行手冊 | [operations-runbook.md](operations-runbook.md)；其餘未做 |
