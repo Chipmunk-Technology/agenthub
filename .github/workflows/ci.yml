@@ -38,14 +38,10 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - name: Secret scan (gitleaks)
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source /repo --no-banner --redact
-      # First run of this step is also its first test: if it flags findings we cannot fix, narrow it with a .trivyignore.
-      - uses: aquasecurity/trivy-action@0.36.0
-        with:
-          scan-type: fs
-          scanners: vuln,secret,misconfig
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          exit-code: "1"
+      # Run from the Docker image rather than a marketplace action (the action's version tags would not resolve).
+      # If this flags findings we cannot fix, narrow it with a .trivyignore file.
+      - name: Vulnerability, secret and configuration scan (Trivy)
+        run: docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs --scanners vuln,secret,misconfig --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 /src
 
   # Builds the real image, starts the production stack, then proves backup and restore work.
   docker:
