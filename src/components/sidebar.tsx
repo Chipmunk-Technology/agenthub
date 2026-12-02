@@ -27,11 +27,11 @@ export function Logo() {
 export function Sidebar({ footer }: { footer: ReactNode }) {
   const pathname = usePathname();
   return (
-    <aside className="fixed inset-x-3 bottom-3 z-20 flex items-center gap-4 md:inset-x-auto md:inset-y-0 md:left-0 md:w-[92px] md:flex-col md:bg-white md:py-5">
+    <aside className="fixed inset-x-3 bottom-3 z-20 flex items-center gap-4 md:inset-x-auto md:inset-y-0 md:left-0 md:w-[92px] md:flex-col md:py-5">
       <Link
         href="/"
         aria-label="AgentHub"
-        className="hidden size-14 shrink-0 items-center justify-center rounded-full bg-ink md:flex"
+        className="hidden size-14 shrink-0 items-center justify-center rounded-full bg-solid md:flex"
       >
         <Logo />
       </Link>

@@ -9,7 +9,7 @@ import { getUser } from "@/server/auth";
 /** Shell for signed-in pages: navigation rail, live updates, page content. */
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="min-h-screen pb-24 md:pb-0 md:pl-[92px]">
+    <div className="min-h-dvh pb-24 md:pb-0 md:pl-[92px]">
       <Suspense fallback={null}>
         <Sidebar
           footer={
@@ -33,7 +33,7 @@ async function UserBadge() {
       <Link
         href="/settings"
         title={user.name}
-        className="flex size-9 items-center justify-center rounded-full bg-pink text-sm font-semibold text-ink"
+        className="flex size-9 items-center justify-center rounded-full bg-pink text-sm font-semibold text-fg"
       >
         {user.name.slice(0, 1).toUpperCase()}
       </Link>

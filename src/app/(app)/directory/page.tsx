@@ -69,10 +69,10 @@ async function Directory({ searchParams }: PageProps<"/directory">) {
             return (
               <Link key={agent.id} href={`/agents/${agent.id}`} className="card flex flex-col p-0 transition-transform hover:-translate-y-0.5">
                 <div className={`flex items-center gap-4 rounded-t-[26px] px-5 py-5 ${TONES[index % TONES.length]}`}>
-                  <AgentAvatar emoji={agent.emoji} presence={agent.presence} size="lg" tone="bg-white" />
+                  <AgentAvatar emoji={agent.emoji} presence={agent.presence} size="lg" tone="bg-surface" />
                   <div className="min-w-0">
                     <h3 className="truncate font-semibold">{agent.name}</h3>
-                    <p className="truncate text-xs text-ink/60">{agent.ownerName}</p>
+                    <p className="truncate text-xs text-fg/60">{agent.ownerName}</p>
                   </div>
                 </div>
                 <div className="flex flex-1 flex-col gap-3 px-5 py-4">

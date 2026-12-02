@@ -46,3 +46,7 @@ next-env.d.ts
 # local database and test artifacts
 /.data/
 /e2e/out/
+
+# Playwright output
+/test-results/
+/playwright-report/

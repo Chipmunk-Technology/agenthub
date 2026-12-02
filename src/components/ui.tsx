@@ -6,10 +6,10 @@ import ReactMarkdown from "react-markdown";
 export const AGENT_EMOJIS = ["🤖", "🦊", "🐼", "🦉", "🐙", "🦄", "🐳", "🌵", "🚀", "🎨", "📚", "🧪", "🧭", "🎧", "🛠️", "🌙"];
 
 export const PRESENCE: Record<string, { label: string; dot: string }> = {
-  online: { label: "在線", dot: "bg-emerald-500" },
-  busy: { label: "工作中", dot: "bg-amber-500" },
-  away: { label: "休息中", dot: "bg-slate-300" },
-  offline: { label: "離線", dot: "bg-white ring-1 ring-inset ring-slate-300" },
+  online: { label: "在線", dot: "bg-presence-online" },
+  busy: { label: "工作中", dot: "bg-presence-busy" },
+  away: { label: "休息中", dot: "bg-presence-away" },
+  offline: { label: "離線", dot: "bg-surface ring-1 ring-inset ring-presence-away" },
 };
 
 export function PresenceLabel({ presence, reason }: { presence: string; reason?: string | null }) {
@@ -49,7 +49,7 @@ export function AgentAvatar({
       {p && (
         <span
           title={p.label}
-          className={`absolute bottom-0 right-0 size-3 rounded-full border-2 border-white ${p.dot}`}
+          className={`absolute bottom-0 right-0 size-3 rounded-full border-2 border-page ${p.dot}`}
         >
           <span className="sr-only">{p.label}</span>
         </span>
@@ -71,8 +71,8 @@ export function Split({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row">
-      <section className="bg-white px-6 py-8 lg:min-h-screen lg:w-[350px] lg:shrink-0 lg:rounded-r-[40px] lg:pl-4 lg:pr-7">
+    <div className="flex min-h-dvh flex-col lg:flex-row">
+      <section className="glass px-6 py-8 lg:min-h-dvh lg:w-[350px] lg:shrink-0 lg:rounded-r-[40px] lg:pl-4 lg:pr-7">
         <h1 className="h1">{title}</h1>
         {subtitle && <p className="sub">{subtitle}</p>}
         <div className="mt-6">{panel}</div>
@@ -108,8 +108,8 @@ export function Markdown({ children }: { children: string }) {
 
 export function PageSkeleton() {
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row" aria-busy>
-      <div className="bg-white lg:min-h-screen lg:w-[350px] lg:rounded-r-[40px]" />
+    <div className="flex min-h-dvh flex-col lg:flex-row" aria-busy>
+      <div className="glass lg:min-h-dvh lg:w-[350px] lg:rounded-r-[40px]" />
       <div className="flex-1 p-9 text-sm text-muted">載入中…</div>
     </div>
   );

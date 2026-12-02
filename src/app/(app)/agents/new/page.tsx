@@ -36,7 +36,7 @@ async function NewAgent() {
             ["3", "開始對話", "建立後即可對話，並逐步補充技能和時間表。"],
           ].map(([step, title, body]) => (
             <li key={step} className="tile flex gap-3 p-4">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-on-accent">
                 {step}
               </span>
               <span>

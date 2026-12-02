@@ -20,7 +20,7 @@ const MOSAIC = [
   "bg-cream",
   "sm:col-span-2 bg-lilac",
   "bg-sky",
-  "bg-white",
+  "bg-surface",
   "sm:col-span-2 bg-lilac",
   "bg-mist",
   "bg-cream",
@@ -49,7 +49,7 @@ async function Dashboard() {
               href={`/agents/${agent.id}`}
               className={`tile flex flex-col items-center gap-3 px-3 py-5 ${index === 0 ? "border-pink" : ""}`}
             >
-              <AgentAvatar emoji={agent.emoji} presence={agent.presence} size="lg" tone={index === 0 ? "bg-ink" : "bg-page"} />
+              <AgentAvatar emoji={agent.emoji} presence={agent.presence} size="lg" tone={index === 0 ? "bg-accent" : "bg-page"} />
               <span className="max-w-full truncate text-[13px] font-medium">{agent.name}</span>
             </Link>
           ))}
@@ -66,12 +66,12 @@ async function Dashboard() {
         <div className="mb-7 flex flex-wrap items-center gap-3 rounded-[22px] bg-pink-soft px-5 py-4 text-sm">
           <span className="font-medium">有 {pending} 項事情等你處理</span>
           {attention.requests.map((r) => (
-            <Link key={r.id} href={`/agents/${r.agentId}?tab=settings`} className="tag bg-white">
+            <Link key={r.id} href={`/agents/${r.agentId}?tab=settings`} className="tag bg-surface">
               {r.granteeName} 申請存取 {r.agentName}
             </Link>
           ))}
           {attention.proposals.map((p) => (
-            <Link key={p.id} href={`/agents/${p.agentId}?tab=proposals`} className="tag bg-white">
+            <Link key={p.id} href={`/agents/${p.agentId}?tab=proposals`} className="tag bg-surface">
               {p.agentName} 的學習提案：{p.target}
             </Link>
           ))}
@@ -101,11 +101,11 @@ async function Dashboard() {
                 emoji={agent.emoji}
                 presence={agent.presence}
                 size={index === 0 ? "xl" : "sm"}
-                tone={index === 0 ? "bg-white" : "bg-white/60"}
+                tone={index === 0 ? "bg-surface" : "bg-white/10"}
               />
               <span className="min-w-0">
                 <span className="block truncate text-sm font-semibold">{agent.name}</span>
-                <span className="block truncate text-xs text-ink/60">{agent.ownerName}</span>
+                <span className="block truncate text-xs text-fg/60">{agent.ownerName}</span>
               </span>
             </Link>
           ))}
@@ -133,7 +133,7 @@ async function Dashboard() {
                 <p className="text-xs text-muted">{assigneeOwnerName}</p>
                 <div className="mt-4 w-full rounded-2xl bg-pink-soft px-3 py-2.5">
                   <p className="truncate text-sm font-semibold">{task.title}</p>
-                  <p className="text-xs text-ink/60">{TASK_LABEL[task.state]}</p>
+                  <p className="text-xs text-fg/60">{TASK_LABEL[task.state]}</p>
                 </div>
                 <dl className="mt-3 grid w-full grid-cols-2 gap-2 text-left">
                   <div className="rounded-xl bg-page px-3 py-2">

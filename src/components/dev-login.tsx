@@ -27,7 +27,7 @@ export function DevLogin() {
           </button>
         </form>
       ) : (
-        <p className="mt-1 text-ink/70">
+        <p className="mt-1 text-fg/70">
           正在以開發者帳戶自動登入…
           <Link href="/login?manual" className="ml-1 underline">
             改用其他帳戶

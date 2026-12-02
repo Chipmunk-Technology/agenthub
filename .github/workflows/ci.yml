@@ -22,6 +22,19 @@ jobs:
       - run: npm test
       - run: npm run build
 
+  # Design system page: accessibility scan (axe, WCAG 2.2 AA) at phone, tablet and desktop sizes and under each preference.
+  design:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+
   # Known vulnerabilities in what ships (production dependencies), and secrets committed by mistake.
   security:
     runs-on: ubuntu-latest

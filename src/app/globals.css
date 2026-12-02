@@ -1,60 +1,208 @@
 @import "tailwindcss";
 
-/* Design tokens: dark ink rail, soft grey page, white rounded cards, pastel accents. */
+/*
+ * Design system: "Ember" dark glass. Source of truth for every colour (the contrast test in tests/contrast.test.ts
+ * reads this file, and tests/tokens.test.ts forbids colour values anywhere else in src).
+ *
+ * Four materials, from background to foreground:
+ *   1. background   a generated ember gradient (body::before) with grain (body::after), never a photo
+ *   2. .glass       container: translucent, blurred. Few words, large area.
+ *   3. .card/.tile  text card: more opaque than a container, NOT blurred (no blur inside blur)
+ *   4. .solid       opaque: long text, editors, chat bubbles, forms
+ * Rule: anything over two lines of text sits on a card or solid, never directly on a container.
+ */
+
+:root {
+  color-scheme: dark;
+
+  --canvas: #0b0b0f;
+  --fg: #f5f3f7;
+  --muted: #bfbbca;
+  --accent: #f97316;
+  --on-accent: #1c0e04;
+  --positive: #2dd4bf;
+  --danger: #ffa59c;
+  /* Presence dots. Never the only signal: every dot comes with a text label. */
+  --presence-online: #10b981;
+  --presence-busy: #f59e0b;
+  --presence-away: #94a3b8;
+
+  --glass-fill: rgb(22 20 27 / 0.58);
+  --card-fill: rgb(24 22 29 / 0.8);
+  --solid: #1a181f;
+  --line: rgb(255 255 255 / 0.12);
+  --control-fill: rgb(255 255 255 / 0.07);
+  --glass-blur: 24px;
+
+  /* The brightest tone the generated background reaches: used by the contrast test as the worst case. */
+  --bg-hot: #6b2f0c;
+
+  /* Tints for tags and tiles: translucent colour over a card, text stays --fg. */
+  --tint-accent: rgb(249 115 22 / 0.24);
+  --tint-accent-soft: rgb(249 115 22 / 0.13);
+  --tint-violet: rgb(167 139 250 / 0.2);
+  --tint-amber: rgb(251 191 36 / 0.17);
+  --tint-sky: rgb(56 189 248 / 0.17);
+  --tint-neutral: rgb(255 255 255 / 0.09);
+}
+
+/* Preferences. Set on <html> before first paint by the script in layout.tsx. */
+:root[data-transparency="reduced"],
+:root[data-glass="solid"] {
+  --glass-fill: #17151b;
+  --card-fill: #1b1920;
+  --glass-blur: 0px;
+}
+:root[data-glass="lite"] {
+  --glass-blur: 10px;
+}
+:root[data-contrast="more"] {
+  --line: rgb(255 255 255 / 0.45);
+  --muted: #d6d3df;
+  --control-fill: rgb(255 255 255 / 0.14);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --glass-fill: #17151b;
+    --card-fill: #1b1920;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  .glass,
+  .card,
+  .tile,
+  .input,
+  .btn {
+    border: 1px solid CanvasText;
+    backdrop-filter: none;
+  }
+}
+
+/* Tailwind keeps its default breakpoints until the shell is reworked (U3); the window classes are in docs/ui-redesign-plan.md 5.6. */
 @theme inline {
-  --color-ink: #1d1b31;
-  --color-ink-soft: #35324d;
-  --color-page: #f3f3f5;
-  --color-line: #ececf1;
-  --color-muted: #9494a3;
-  --color-pink: #f9c3ce;
-  --color-pink-soft: #fde6ea;
-  --color-lilac: #e4d9fb;
-  --color-cream: #fde8c3;
-  --color-sky: #cbeaf2;
-  --color-mist: #e8e8eb;
-  --color-teal: #2a9d8f;
-  --color-danger: #c0392b;
-  --font-sans: var(--font-outfit), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+  --color-page: var(--canvas);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-teal: var(--positive);
+  --color-presence-online: var(--presence-online);
+  --color-presence-busy: var(--presence-busy);
+  --color-presence-away: var(--presence-away);
+  --color-danger: var(--danger);
+  --color-line: var(--line);
+  --color-surface: var(--card-fill);
+  --color-solid: var(--solid);
+  --color-ink: var(--canvas);
+  --color-pink: var(--tint-accent);
+  --color-pink-soft: var(--tint-accent-soft);
+  --color-lilac: var(--tint-violet);
+  --color-cream: var(--tint-amber);
+  --color-sky: var(--tint-sky);
+  --color-mist: var(--tint-neutral);
+  --font-sans: var(--font-outfit), "Noto Sans TC Variable", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
+html {
+  background: var(--canvas);
+}
 body {
-  background: var(--color-page);
-  color: var(--color-ink);
+  color: var(--fg);
   font-family: var(--font-sans);
+  min-height: 100dvh;
+  /* Room for the phone navigation bar and the home indicator. */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Material 1: the generated background. Static, so it costs nothing per frame. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60% 50% at 100% 100%, rgb(249 115 22 / 0.55), transparent 70%),
+    radial-gradient(45% 40% at 0% 100%, rgb(180 70 20 / 0.28), transparent 70%),
+    radial-gradient(50% 35% at 70% 0%, rgb(120 50 20 / 0.3), transparent 70%),
+    var(--canvas);
+}
+/* Grain: breaks up gradient banding and gives the glass something to blur. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+:root[data-glass="solid"] body::after,
+:root[data-glass="lite"] body::after,
+:root[data-transparency="reduced"] body::after {
+  display: none;
+}
+
+/* Material 2: glass container. */
+.glass {
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 20px 50px -20px rgb(0 0 0 / 0.6);
 }
 
 @layer components {
+  /* Material 3: text card. Translucent fill, no blur of its own. */
   .card {
-    @apply rounded-[26px] bg-white p-6;
+    @apply rounded-[26px] border border-line bg-surface p-6;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
   }
   .tile {
-    @apply rounded-[22px] border border-line bg-white transition-colors hover:border-pink;
+    @apply rounded-[22px] border border-line bg-surface transition-colors hover:border-accent;
   }
   .input {
-    @apply w-full rounded-2xl border border-line bg-white px-4 py-2.5 text-sm outline-none transition-colors placeholder:text-muted focus:border-ink;
+    @apply w-full rounded-2xl border border-line px-4 py-2.5 text-sm text-fg outline-none transition-colors placeholder:text-muted focus:border-accent;
+    background: var(--control-fill);
+  }
+  .input option {
+    background: var(--solid);
+    color: var(--fg);
   }
   .label {
     @apply mb-1.5 block text-xs font-medium text-muted;
   }
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50;
   }
+  /* Primary action: the accent colour with dark text (white on this orange would be 2.8:1). */
   .btn-dark {
-    @apply bg-ink text-white;
+    @apply bg-accent text-on-accent;
   }
   .btn-pink {
-    @apply bg-pink text-ink;
+    @apply bg-pink text-fg;
   }
   .btn-ghost {
-    @apply border border-line bg-white text-ink;
+    @apply border border-line text-fg;
+    background: var(--control-fill);
   }
   .btn-icon {
-    @apply inline-flex size-9 cursor-pointer items-center justify-center rounded-full bg-ink text-white transition-opacity hover:opacity-85;
+    @apply inline-flex size-9 cursor-pointer items-center justify-center rounded-full bg-accent text-on-accent transition-opacity hover:opacity-85;
   }
   .tag {
-    @apply inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium;
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium text-fg;
   }
   .h1 {
     @apply text-[26px] font-semibold leading-tight tracking-tight;
@@ -62,42 +210,35 @@ body {
   .sub {
     @apply mt-1 text-sm text-muted;
   }
+  /* Big figures: bold, tabular so digits do not jump as they change. */
+  .stat {
+    @apply text-3xl font-bold tracking-tight;
+    font-variant-numeric: tabular-nums;
+  }
 
-  /* Navigation rail. On desktop the active item sits in a notch cut into the rail's right edge. */
+  /* Visible keyboard focus everywhere. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Navigation rail: a glass pill, vertical on wide windows, a bottom bar on phones. */
   .rail {
-    @apply bg-ink text-white/70;
+    background: var(--glass-fill);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    border: 1px solid var(--line);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 20px 50px -20px rgb(0 0 0 / 0.6);
+    @apply text-fg/70;
   }
   .rail-item {
-    @apply flex size-11 items-center justify-center rounded-full transition-colors hover:text-white;
+    @apply flex size-11 items-center justify-center rounded-full transition-colors hover:text-fg;
   }
   .rail-item[aria-current="page"] {
-    @apply bg-pink text-ink;
-  }
-  @media (min-width: 768px) {
-    .rail-slot[data-active="true"] {
-      position: relative;
-      align-self: stretch;
-      margin-left: 7px;
-      padding: 6px 0 6px 6px;
-      background: #fff;
-      border-radius: 999px 0 0 999px;
-    }
-    .rail-slot[data-active="true"]::before,
-    .rail-slot[data-active="true"]::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      width: 18px;
-      height: 18px;
-    }
-    .rail-slot[data-active="true"]::before {
-      bottom: 100%;
-      background: radial-gradient(circle at 0 0, transparent 17.5px, #fff 18px);
-    }
-    .rail-slot[data-active="true"]::after {
-      top: 100%;
-      background: radial-gradient(circle at 0 100%, transparent 17.5px, #fff 18px);
-    }
+    @apply bg-accent text-on-accent;
+    box-shadow: 0 0 22px rgb(249 115 22 / 0.55);
   }
 
   /* Rendered Markdown in messages and file previews. */
@@ -119,15 +260,34 @@ body {
     @apply list-decimal pl-5;
   }
   .prose-hub code {
-    @apply rounded bg-black/5 px-1 py-0.5 font-mono text-[0.85em];
+    @apply rounded px-1 py-0.5 font-mono text-[0.85em];
+    background: var(--tint-neutral);
   }
   .prose-hub pre {
-    @apply overflow-x-auto rounded-xl bg-black/5 p-3;
+    @apply overflow-x-auto rounded-xl p-3;
+    background: var(--tint-neutral);
   }
   .prose-hub pre code {
     @apply bg-transparent p-0;
   }
   .prose-hub a {
     @apply underline;
+  }
+}
+
+/* Touch devices: bigger targets (WCAG 2.2 asks 24px at minimum; 44px is the touch guideline). */
+@media (pointer: coarse) {
+  .btn,
+  .input,
+  .tag[role="button"],
+  button.tag {
+    min-height: 44px;
+  }
+  /* 16px: below this, iOS Safari zooms the page when a field is focused. */
+  .input {
+    font-size: 16px;
+  }
+  button.tag {
+    padding-inline: 0.9rem;
   }
 }

@@ -107,7 +107,7 @@ async function OwnerView({
                   aria-current={current ? "page" : undefined}
                   className={`tile relative flex flex-col items-center gap-3 px-3 py-5 ${current ? "border-pink" : ""}`}
                 >
-                  <span className={`flex size-14 items-center justify-center rounded-full ${current ? "bg-ink text-white" : "bg-page"}`}>
+                  <span className={`flex size-14 items-center justify-center rounded-full ${current ? "bg-accent text-on-accent" : "bg-page"}`}>
                     <Icon size={22} strokeWidth={1.6} />
                   </span>
                   <span className="text-[13px] font-medium">{label}</span>

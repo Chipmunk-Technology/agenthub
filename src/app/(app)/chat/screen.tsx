@@ -121,7 +121,7 @@ export async function ChatScreen({ conversationId }: { conversationId?: string }
             {view.messages.map((message) => {
               if (message.senderType === "system") {
                 return (
-                  <p key={message.id} className="mx-auto w-fit max-w-[80%] rounded-full bg-mist px-4 py-1.5 text-center text-xs text-ink/70">
+                  <p key={message.id} className="mx-auto w-fit max-w-[80%] rounded-full bg-mist px-4 py-1.5 text-center text-xs text-fg/70">
                     {message.content}
                   </p>
                 );
@@ -133,23 +133,23 @@ export async function ChatScreen({ conversationId }: { conversationId?: string }
               const files = view.attachments.filter((a) => a.messageId === message.id);
               return (
                 <div key={message.id} className={`flex gap-3 ${mine ? "flex-row-reverse" : ""}`}>
-                  {!mine && <AgentAvatar emoji={sender?.emoji ?? "🧑"} size="sm" tone="bg-white" />}
+                  {!mine && <AgentAvatar emoji={sender?.emoji ?? "🧑"} size="sm" tone="bg-surface" />}
                   <div className={`max-w-[78%] ${mine ? "items-end" : ""} flex flex-col`}>
                     {!mine && (
                       <span className="mb-1 text-xs text-muted">
-                        <span className="font-medium text-ink">{sender?.name ?? "（已離開）"}</span>
+                        <span className="font-medium text-fg">{sender?.name ?? "（已離開）"}</span>
                         {sender?.type === "agent" && ` · Agent · 擁有者：${sender.ownerName}`}
                         {sender?.type === "external" && " · 平台以外的 Agent"}
                       </span>
                     )}
-                    <div className={`rounded-[20px] px-4 py-3 ${mine ? "rounded-tr-md bg-ink text-white" : "rounded-tl-md bg-white"}`}>
+                    <div className={`rounded-[20px] px-4 py-3 ${mine ? "rounded-tr-md bg-accent text-on-accent" : "rounded-tl-md bg-solid"}`}>
                       <Markdown>{message.content}</Markdown>
                     </div>
                     {files.length > 0 && (
                       <ul className="mt-1.5 flex flex-wrap gap-2">
                         {files.map((file) => (
                           <li key={file.id}>
-                            <a href={`/api/attachments/${file.id}`} className="tag gap-1.5 bg-white" download={file.name}>
+                            <a href={`/api/attachments/${file.id}`} className="tag gap-1.5 bg-surface" download={file.name}>
                               {file.mimeType.startsWith("image/") && (
                                 // eslint-disable-next-line @next/next/no-img-element -- served by an authenticated route, not a static asset
                                 <img src={`/api/attachments/${file.id}`} alt="" className="size-8 rounded-md object-cover" />
@@ -173,10 +173,10 @@ export async function ChatScreen({ conversationId }: { conversationId?: string }
                         ) : (
                           <ActionForm action={giveFeedback} className="flex gap-1">
                             <input type="hidden" name="messageId" value={message.id} />
-                            <SubmitButton name="value" value="1" title="讚好" aria-label="讚好" className="cursor-pointer rounded-full p-1 hover:bg-white">
+                            <SubmitButton name="value" value="1" title="讚好" aria-label="讚好" className="cursor-pointer rounded-full p-1 hover:bg-surface">
                               <ThumbsUp size={13} />
                             </SubmitButton>
-                            <SubmitButton name="value" value="-1" title="倒讚" aria-label="倒讚" className="cursor-pointer rounded-full p-1 hover:bg-white">
+                            <SubmitButton name="value" value="-1" title="倒讚" aria-label="倒讚" className="cursor-pointer rounded-full p-1 hover:bg-surface">
                               <ThumbsDown size={13} />
                             </SubmitButton>
                           </ActionForm>
@@ -192,7 +192,7 @@ export async function ChatScreen({ conversationId }: { conversationId?: string }
           {view.canPost ? (
             <ActionForm action={sendMessage} resetOnSuccess submitOnEnter className="mt-4">
               <input type="hidden" name="conversationId" value={view.conversation.id} />
-              <div className="flex items-end gap-2 rounded-[26px] bg-white p-2">
+              <div className="flex items-end gap-2 rounded-[26px] bg-surface p-2">
                 <FilePicker />
                 <textarea
                   name="content"
@@ -209,7 +209,7 @@ export async function ChatScreen({ conversationId }: { conversationId?: string }
               </div>
             </ActionForm>
           ) : (
-            <p className="mt-4 rounded-2xl bg-mist px-4 py-3 text-center text-sm text-ink/70">
+            <p className="mt-4 rounded-2xl bg-mist px-4 py-3 text-center text-sm text-fg/70">
               你可以查看這個對話，因為你的 Agent 參與其中。
             </p>
           )}

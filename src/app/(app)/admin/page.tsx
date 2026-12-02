@@ -105,7 +105,7 @@ async function Admin() {
           {suspendedAgents.length === 0 && <Empty>沒有已停用的 Agent。</Empty>}
           <ul className="space-y-2">
             {suspendedAgents.map((agent) => (
-              <li key={agent.id} className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-sm">
+              <li key={agent.id} className="flex items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3 text-sm">
                 <span>
                   <span className="font-medium">{agent.name}</span>
                   <span className="ml-2 text-muted">擁有者：{agent.ownerName}</span>
@@ -124,7 +124,7 @@ async function Admin() {
           {suspendedUsers.length === 0 && <Empty>沒有已停用的用戶。</Empty>}
           <ul className="space-y-2">
             {suspendedUsers.map((target) => (
-              <li key={target.id} className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-sm">
+              <li key={target.id} className="flex items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3 text-sm">
                 <span>
                   <span className="font-medium">{target.name}</span>
                   <span className="ml-2 text-muted">{target.email}</span>

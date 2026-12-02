@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { deleteAccountAction, deleteKey, saveKey, saveProfile } from "@/app/actions";
+import { AppearanceSettings } from "@/components/appearance-settings";
 import { ActionForm, ConfirmButton, SubmitButton } from "@/components/forms";
 import { Empty, formatDate, PageSkeleton, SectionTitle, Split } from "@/components/ui";
 import { isAdmin } from "@/server/admin";
@@ -112,7 +113,7 @@ async function Settings() {
           <ul className="space-y-2">
             {attention.requests.map((r) => (
               <li key={r.id}>
-                <Link href={`/agents/${r.agentId}?tab=settings`} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-sm">
+                <Link href={`/agents/${r.agentId}?tab=settings`} className="flex items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-sm">
                   <span className="tag bg-cream">存取申請</span>
                   {r.granteeName} 申請存取 {r.agentName}
                 </Link>
@@ -120,7 +121,7 @@ async function Settings() {
             ))}
             {attention.proposals.map((p) => (
               <li key={p.id}>
-                <Link href={`/agents/${p.agentId}?tab=proposals`} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-sm">
+                <Link href={`/agents/${p.agentId}?tab=proposals`} className="flex items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-sm">
                   <span className="tag bg-pink-soft">學習提案</span>
                   {p.agentName}：{p.target}
                 </Link>
@@ -146,7 +147,7 @@ async function Settings() {
               const [label, tone] = GRANT_LABEL[grant.status];
               return (
                 <li key={grant.id}>
-                  <Link href={`/agents/${grant.agentId}`} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-sm">
+                  <Link href={`/agents/${grant.agentId}`} className="flex items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-sm">
                     <span className={`tag ${tone}`}>{label}</span>
                     <span className="font-medium">{grant.agentName}</span>
                     <span className="text-muted">擁有者：{grant.ownerName}</span>
@@ -156,6 +157,10 @@ async function Settings() {
             })}
           </ul>
         )}
+      </div>
+
+      <div className="mt-10">
+        <AppearanceSettings />
       </div>
 
       <ActionForm action={deleteAccountAction} className="card mt-10 max-w-xl space-y-3">

@@ -30,7 +30,7 @@ export function SpeakButton({ text, voice }: { text: string; voice?: VoiceSettin
       onClick={toggle}
       title={speaking ? "停止朗讀" : "朗讀"}
       aria-label={speaking ? "停止朗讀" : "朗讀"}
-      className="cursor-pointer rounded-full p-1 hover:bg-white"
+      className="cursor-pointer rounded-full p-1 hover:bg-surface"
     >
       {speaking ? <Square size={13} /> : <Volume2 size={13} />}
     </button>
@@ -63,7 +63,7 @@ export function FilePicker() {
         onChange={(event) => setCount(event.target.files?.length ?? 0)}
       />
       {count > 0 && (
-        <span className="absolute -right-0.5 -top-0.5 flex size-4 items-center justify-center rounded-full bg-pink text-[10px] font-semibold text-ink">
+        <span className="absolute -right-0.5 -top-0.5 flex size-4 items-center justify-center rounded-full bg-pink text-[10px] font-semibold text-fg">
           {count}
         </span>
       )}

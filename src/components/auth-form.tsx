@@ -210,7 +210,7 @@ export function AuthForm({
       )}
       <p className="text-center text-sm text-muted">
         {register ? "已經有帳戶？" : "還沒有帳戶？"}
-        <Link href={register ? "/login" : "/register"} className="ml-1 font-medium text-ink underline">
+        <Link href={register ? "/login" : "/register"} className="ml-1 font-medium text-fg underline">
           {register ? "登入" : "註冊"}
         </Link>
       </p>

@@ -45,7 +45,7 @@ export async function FilesTab({ ws, timezone, userId, query }: TabProps) {
     <Link
       key={p}
       href={`/agents/${agentId}?tab=files&file=${encodeURIComponent(p)}`}
-      className={`tag ${p === path ? "bg-ink text-white" : "bg-white"}`}
+      className={`tag ${p === path ? "bg-accent text-on-accent" : "bg-surface"}`}
     >
       {label}
     </Link>
@@ -96,7 +96,7 @@ export async function FilesTab({ ws, timezone, userId, query }: TabProps) {
         <h3 className="mb-3 text-sm font-semibold">版本記錄</h3>
         <ul className="space-y-2">
           {versions.map((v) => (
-            <li key={v.version} className="flex items-center justify-between rounded-2xl bg-white px-4 py-3 text-xs">
+            <li key={v.version} className="flex items-center justify-between rounded-2xl bg-surface px-4 py-3 text-xs">
               <span>
                 <span className="font-semibold">v{v.version}</span>
                 <span className="ml-2 text-muted">{AUTHOR[v.authorType]}</span>
@@ -272,7 +272,7 @@ export function ScheduleTab({ ws, timezone }: TabProps) {
                 </div>
                 <ActionForm action={removeJob}>
                   <input type="hidden" name="jobId" value={job.id} />
-                  <ConfirmButton confirm="刪除這項排程工作？" className="tag cursor-pointer bg-white">
+                  <ConfirmButton confirm="刪除這項排程工作？" className="tag cursor-pointer bg-surface">
                     刪除
                   </ConfirmButton>
                 </ActionForm>
@@ -337,7 +337,7 @@ export function JournalTab({ ws, timezone }: TabProps) {
             {entries.map((entry) => {
               const [label, tone] = JOURNAL_LABEL[entry.type] ?? [entry.type, "bg-mist"];
               return (
-                <li key={entry.id} className="flex items-start gap-3 rounded-2xl bg-white px-4 py-3 text-sm">
+                <li key={entry.id} className="flex items-start gap-3 rounded-2xl bg-surface px-4 py-3 text-sm">
                   <span className="w-11 shrink-0 pt-0.5 text-xs text-muted">{formatTime(entry.createdAt, timezone)}</span>
                   <span className={`tag shrink-0 ${tone}`}>{label}</span>
                   <span className="min-w-0 break-words">{entry.summary}</span>
@@ -418,7 +418,7 @@ export function ProposalsTab({ ws, timezone }: TabProps) {
           <h3 className="mb-3 text-sm font-semibold">已處理</h3>
           <ul className="space-y-2">
             {decided.map((proposal) => (
-              <li key={proposal.id} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-sm">
+              <li key={proposal.id} className="flex items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-sm">
                 <span className={`tag ${proposal.status === "approved" ? "bg-sky" : "bg-mist"}`}>
                   {DECISION_LABEL[proposal.status]}
                 </span>
@@ -453,7 +453,7 @@ export function GrowthTab({ ws, timezone }: TabProps) {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {stats.map(([label, value, tone]) => (
           <div key={label} className={`rounded-[22px] px-5 py-4 ${tone}`}>
-            <p className="text-xs text-ink/60">{label}</p>
+            <p className="text-xs text-fg/60">{label}</p>
             <p className="mt-1 text-xl font-semibold">{value}</p>
           </div>
         ))}
@@ -465,7 +465,7 @@ export function GrowthTab({ ws, timezone }: TabProps) {
         ) : (
           <ol className="space-y-2">
             {milestones.map((entry) => (
-              <li key={entry.id} className="rounded-2xl bg-white px-4 py-3 text-sm">
+              <li key={entry.id} className="rounded-2xl bg-surface px-4 py-3 text-sm">
                 <span className="mr-3 text-xs text-muted">{formatDateTime(entry.createdAt, timezone)}</span>
                 {entry.summary}
               </li>
@@ -501,11 +501,11 @@ export function ConnectTab({ ws, timezone }: TabProps) {
                   <div className="flex shrink-0 gap-1.5">
                     <ActionForm action={refreshMcp}>
                       <input type="hidden" name="serverId" value={server.id} />
-                      <SubmitButton className="tag cursor-pointer bg-white">重新讀取</SubmitButton>
+                      <SubmitButton className="tag cursor-pointer bg-surface">重新讀取</SubmitButton>
                     </ActionForm>
                     <ActionForm action={removeMcp}>
                       <input type="hidden" name="serverId" value={server.id} />
-                      <ConfirmButton confirm={`移除 MCP 伺服器 ${server.name}？`} className="tag cursor-pointer bg-white">
+                      <ConfirmButton confirm={`移除 MCP 伺服器 ${server.name}？`} className="tag cursor-pointer bg-surface">
                         移除
                       </ConfirmButton>
                     </ActionForm>
@@ -587,7 +587,7 @@ export function ConnectTab({ ws, timezone }: TabProps) {
                 </span>
                 <ActionForm action={revokeApiKeyAction}>
                   <input type="hidden" name="keyId" value={key.id} />
-                  <ConfirmButton confirm={`撤銷金鑰「${key.label}」？使用它的外部 Agent 會立即失去存取。`} className="tag cursor-pointer bg-white">
+                  <ConfirmButton confirm={`撤銷金鑰「${key.label}」？使用它的外部 Agent 會立即失去存取。`} className="tag cursor-pointer bg-surface">
                     撤銷
                   </ConfirmButton>
                 </ActionForm>
@@ -744,7 +744,7 @@ export function SettingsTab({ ws }: TabProps) {
                 </span>
                 <ActionForm action={revokeGrant}>
                   <input type="hidden" name="grantId" value={grant.id} />
-                  <ConfirmButton confirm={`撤銷 ${grant.granteeName} 的授權？`} className="tag cursor-pointer bg-white">
+                  <ConfirmButton confirm={`撤銷 ${grant.granteeName} 的授權？`} className="tag cursor-pointer bg-surface">
                     撤銷
                   </ConfirmButton>
                 </ActionForm>

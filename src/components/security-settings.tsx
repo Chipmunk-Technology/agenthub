@@ -151,7 +151,7 @@ function TwoFactorSection({ enabled: initial }: { enabled: boolean }) {
       {setup ? (
         <div className="space-y-3">
           <p className="text-sm">用驗證器 App 掃描這個 QR 碼，再輸入 App 顯示的 6 位數字完成設定。</p>
-          <div className="w-fit rounded-2xl bg-white p-3">
+          <div className="w-fit rounded-2xl bg-surface p-3">
             <QRCodeSVG value={setup.uri} size={176} title="兩步驟驗證 QR 碼" />
           </div>
           <p className="text-sm text-muted">
@@ -223,7 +223,7 @@ function PasskeySection() {
       <p className="text-sm text-muted">用指紋、臉部或裝置的螢幕鎖登入，不需要輸入密碼，也不會被釣魚網站騙走。</p>
       <ul className="space-y-2">
         {(list.data ?? []).map((p) => (
-          <li key={p.id} className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-2 text-sm">
+          <li key={p.id} className="flex items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-2 text-sm">
             <span>
               {p.name || "通行密鑰"}
               <span className="ml-2 text-xs text-muted">{p.createdAt ? new Date(p.createdAt).toLocaleDateString() : ""}</span>
@@ -278,7 +278,7 @@ function SessionSection() {
     <Section title="登入的裝置">
       <ul className="space-y-2">
         {(sessions ?? []).map((s) => (
-          <li key={s.id} className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-2 text-sm">
+          <li key={s.id} className="flex items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-2 text-sm">
             <span className="min-w-0">
               <span className="block truncate">{s.userAgent || "未知的裝置"}</span>
               <span className="text-xs text-muted">
