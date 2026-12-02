@@ -7,11 +7,13 @@ import {
   useActionState,
   useEffect,
   useRef,
+  useState,
   type ButtonHTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
 import type { ActionState } from "@/app/actions";
+import { ConfirmDialog } from "./overlay";
 
 type Action = (prev: ActionState, formData: FormData) => Promise<ActionState>;
 
@@ -88,25 +90,50 @@ export function SubmitButton({ children, className = "btn btn-dark", ...props }:
   );
 }
 
-/** A submit button that asks before going ahead. For destructive actions. */
+/** A submit button that asks, in an accessible dialog, before going ahead. For destructive actions. */
 export function ConfirmButton({
   confirm,
   children,
   className = "btn btn-ghost",
+  onClick,
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { confirm: string }) {
   const pending = use(PendingContext);
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLButtonElement>(null);
+  // Set when the user has said yes, so the click that follows is let through to submit the form.
+  const approved = useRef(false);
+
   return (
-    <button
-      type="submit"
-      className={className}
-      disabled={pending}
-      onClick={(event) => {
-        if (!window.confirm(confirm)) event.preventDefault();
-      }}
-      {...props}
-    >
-      {children}
-    </button>
+    <>
+      <button
+        ref={ref}
+        type="submit"
+        className={className}
+        disabled={pending}
+        onClick={(event) => {
+          onClick?.(event);
+          if (approved.current) {
+            approved.current = false;
+            return;
+          }
+          event.preventDefault();
+          setOpen(true);
+        }}
+        {...props}
+      >
+        {children}
+      </button>
+      <ConfirmDialog
+        open={open}
+        onOpenChange={setOpen}
+        message={confirm}
+        onConfirm={() => {
+          approved.current = true;
+          setOpen(false);
+          ref.current?.click();
+        }}
+      />
+    </>
   );
 }

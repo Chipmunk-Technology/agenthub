@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import { AgentArt } from "@/components/agent-art";
 import { AgentAvatar } from "@/components/ui";
+import { DataList } from "@/components/data-list";
+import { KitDemo } from "./kit-demo";
+import { OverlayDemo } from "./overlay-demo";
 
 /**
  * Living style guide: every token, material and basic control in one place. Development only (404 in production).
@@ -17,6 +20,11 @@ const TEXT_ROLES = [
   ["text-accent", "強調色 accent"],
 ] as const;
 const PRESENCE_TEXT = { online: "在線", busy: "工作中", away: "休息中", offline: "離線" } as const;
+const ROWS = [
+  { id: "1", name: "LaiLai", state: "在線", runs: 42 },
+  { id: "2", name: "YuenYuen", state: "工作中", runs: 17 },
+  { id: "3", name: "Kai", state: "離線", runs: 0 },
+];
 const TINTS = ["bg-pink", "bg-pink-soft", "bg-lilac", "bg-cream", "bg-sky", "bg-mist"] as const;
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -97,6 +105,27 @@ export default function DesignPage() {
             </div>
           </div>
         </div>
+      </Section>
+
+      <Section title="浮層（手機是底部面板，其他是對話視窗）">
+        <OverlayDemo />
+      </Section>
+
+      <Section title="分頁、數字、進度、載入、通知">
+        <KitDemo />
+      </Section>
+
+      <Section title="資料列表（寬視窗是表格，手機是卡片）">
+        <DataList
+          caption="範例資料"
+          rows={ROWS}
+          rowKey={(r) => r.id}
+          columns={[
+            { key: "name", header: "名稱", cell: (r) => r.name },
+            { key: "state", header: "狀態", cell: (r) => r.state },
+            { key: "runs", header: "本週執行", cell: (r) => r.runs },
+          ]}
+        />
       </Section>
 
       <Section title="標籤色調">

@@ -164,8 +164,8 @@ async function main() {
   await admin.goto(`${BASE}/admin`);
   const report = admin.locator("article", { hasText: `測試舉報 ${stamp}` });
   await see(report, 20_000);
-  admin.once("dialog", (dialog) => dialog.accept());
   await report.getByRole("button", { name: "停用 Agent" }).click();
+  await admin.getByRole("alertdialog").getByRole("button", { name: "確定" }).click();
   await see(report.getByText("Agent 已停用"));
   await admin.screenshot({ path: `${OUT}/admin.png` });
   await alice.goto(`${BASE}/agents/${adaId}`);
@@ -178,8 +178,8 @@ async function main() {
   // --- Account deletion ---
   await bob.goto(`${BASE}/settings`);
   await bob.getByLabel(/輸入你的電郵地址/).fill(`bob-${stamp}@example.com`);
-  bob.once("dialog", (dialog) => dialog.accept());
   await bob.getByRole("button", { name: "刪除我的帳戶" }).click();
+  await bob.getByRole("alertdialog").getByRole("button", { name: "確定" }).click();
   await bob.waitForURL(/\/register/);
   await bob.goto(`${BASE}/login?manual`);
   await bob.getByLabel("電郵").fill(`bob-${stamp}@example.com`);
