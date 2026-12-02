@@ -99,7 +99,7 @@ async function Admin() {
         </div>
       )}
 
-      <div className="mt-10 grid gap-6 xl:grid-cols-2">
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <section>
           <SectionTitle title="已停用的 Agent" />
           {suspendedAgents.length === 0 && <Empty>沒有已停用的 Agent。</Empty>}

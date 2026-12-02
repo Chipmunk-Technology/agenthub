@@ -83,7 +83,7 @@ async function Tasks() {
       {tasks.length === 0 ? (
         <Empty>還沒有任務。在左邊把第一項工作交給一個 Agent。</Empty>
       ) : (
-        <div className="grid gap-6 xl:grid-cols-3">
+        <div className="grid gap-6 lg:grid-cols-3">
           {COLUMNS.map((column) => {
             const items = tasks.filter((t) => column.states.includes(t.task.state));
             return (

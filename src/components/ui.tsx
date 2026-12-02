@@ -64,20 +64,23 @@ export function Split({
   subtitle,
   panel,
   children,
+  focus,
 }: {
   title: ReactNode;
   subtitle?: ReactNode;
   panel: ReactNode;
   children: ReactNode;
+  /** List-detail pages: which pane a phone shows. Wide windows always show both. */
+  focus?: "panel" | "content";
 }) {
   return (
-    <div className="flex min-h-dvh flex-col lg:flex-row">
-      <section className="glass px-6 py-8 lg:min-h-dvh lg:w-[350px] lg:shrink-0 lg:rounded-r-[40px] lg:pl-4 lg:pr-7">
+    <div className="flex min-h-dvh flex-col md:flex-row">
+      <section className={`glass px-6 py-8 ${focus === "content" ? "max-md:hidden" : ""} md:min-h-dvh md:w-[350px] md:shrink-0 md:rounded-r-[40px] md:pl-4 md:pr-7`}>
         <h1 className="h1">{title}</h1>
         {subtitle && <p className="sub">{subtitle}</p>}
         <div className="mt-6">{panel}</div>
       </section>
-      <div className="min-w-0 flex-1 px-6 py-8 lg:px-9">{children}</div>
+      <div className={`min-w-0 flex-1 px-6 py-8 md:px-9 ${focus === "panel" ? "max-md:hidden" : ""}`}>{children}</div>
     </div>
   );
 }
@@ -108,8 +111,8 @@ export function Markdown({ children }: { children: string }) {
 
 export function PageSkeleton() {
   return (
-    <div className="flex min-h-dvh flex-col lg:flex-row" aria-busy>
-      <div className="glass lg:min-h-dvh lg:w-[350px] lg:rounded-r-[40px]" />
+    <div className="flex min-h-dvh flex-col md:flex-row" aria-busy>
+      <div className="glass md:min-h-dvh md:w-[350px] md:rounded-r-[40px]" />
       <div className="flex-1 p-9 text-sm text-muted">載入中…</div>
     </div>
   );

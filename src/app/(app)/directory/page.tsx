@@ -63,7 +63,7 @@ async function Directory({ searchParams }: PageProps<"/directory">) {
       {agents.length === 0 ? (
         <Empty>{query ? "找不到符合的 Agent。" : "暫時未有其他用戶公開的 Agent。"}</Empty>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {agents.map((agent, index) => {
             const grant = agent.grantStatus ? GRANT_LABEL[agent.grantStatus] : null;
             return (

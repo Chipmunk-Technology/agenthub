@@ -30,7 +30,7 @@ export function SpeakButton({ text, voice }: { text: string; voice?: VoiceSettin
       onClick={toggle}
       title={speaking ? "停止朗讀" : "朗讀"}
       aria-label={speaking ? "停止朗讀" : "朗讀"}
-      className="cursor-pointer rounded-full p-1 hover:bg-surface"
+      className="icon-btn"
     >
       {speaking ? <Square size={13} /> : <Volume2 size={13} />}
     </button>

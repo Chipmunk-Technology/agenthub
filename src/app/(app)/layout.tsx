@@ -9,7 +9,7 @@ import { getUser } from "@/server/auth";
 /** Shell for signed-in pages: navigation rail, live updates, page content. */
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="min-h-dvh pb-24 md:pb-0 md:pl-[92px]">
+    <div className="min-h-dvh pb-24 sm:pb-0 sm:pl-[92px] lg:pl-[240px]">
       <Suspense fallback={null}>
         <Sidebar
           footer={

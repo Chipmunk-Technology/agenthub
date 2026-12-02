@@ -30,6 +30,7 @@ export async function ChatScreen({ conversationId }: { conversationId?: string }
 
   return (
     <Split
+      focus={view ? "content" : "panel"}
       title="對話"
       subtitle="私訊和房間"
       panel={
@@ -97,8 +98,12 @@ export async function ChatScreen({ conversationId }: { conversationId?: string }
       {!view ? (
         <Empty>在左邊選擇一個對話，或開始新的對話。</Empty>
       ) : (
-        <div className="flex h-[calc(100vh-9rem)] flex-col md:h-[calc(100vh-4rem)]">
+        <div className="flex h-[calc(100dvh-9rem)] flex-col sm:h-[calc(100dvh-4rem)]">
           <header className="mb-4">
+            {/* On a phone the list and the conversation are separate screens; this is the way back. */}
+            <Link href="/chat" className="btn btn-ghost mb-3 min-h-10 px-4 py-1.5 md:hidden">
+              ← 對話列表
+            </Link>
             <h2 className="h1">{current?.label ?? "對話"}</h2>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
               {view.participants.map((p) => (
@@ -173,10 +178,10 @@ export async function ChatScreen({ conversationId }: { conversationId?: string }
                         ) : (
                           <ActionForm action={giveFeedback} className="flex gap-1">
                             <input type="hidden" name="messageId" value={message.id} />
-                            <SubmitButton name="value" value="1" title="讚好" aria-label="讚好" className="cursor-pointer rounded-full p-1 hover:bg-surface">
+                            <SubmitButton name="value" value="1" title="讚好" aria-label="讚好" className="icon-btn">
                               <ThumbsUp size={13} />
                             </SubmitButton>
-                            <SubmitButton name="value" value="-1" title="倒讚" aria-label="倒讚" className="cursor-pointer rounded-full p-1 hover:bg-surface">
+                            <SubmitButton name="value" value="-1" title="倒讚" aria-label="倒讚" className="icon-btn">
                               <ThumbsDown size={13} />
                             </SubmitButton>
                           </ActionForm>

@@ -91,6 +91,12 @@
 
 /* Tailwind keeps its default breakpoints until the shell is reworked (U3); the window classes are in docs/ui-redesign-plan.md 5.6. */
 @theme inline {
+  /* The five window classes (docs/ui-redesign-plan.md 5.6): compact < sm, medium sm-md, expanded md-lg, large lg-xl, extra-large xl+. */
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 840px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1600px;
+
   --color-page: var(--canvas);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
@@ -277,7 +283,34 @@ body::after {
   }
 }
 
-/* Touch devices: bigger targets (WCAG 2.2 asks 24px at minimum; 44px is the touch guideline). */
+/* Small controls that are real targets: never under 24x24 (WCAG 2.2 AA), bigger on touch below. */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--accent);
+}
+summary {
+  min-height: 24px;
+  padding-block: 2px;
+}
+button.tag {
+  min-height: 24px;
+}
+.icon-btn {
+  display: inline-flex;
+  min-width: 28px;
+  min-height: 28px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+}
+.icon-btn:hover {
+  background: var(--tint-neutral);
+}
+
+/* Touch devices: bigger targets  (WCAG 2.2 asks 24px at minimum; 44px is the touch guideline). */
 @media (pointer: coarse) {
   .btn,
   .input,
@@ -291,6 +324,14 @@ body::after {
   }
   button.tag {
     padding-inline: 0.9rem;
+  }
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  summary {
+    min-height: 44px;
+    padding-block: 0.6rem;
   }
   .btn-icon {
     width: 44px;

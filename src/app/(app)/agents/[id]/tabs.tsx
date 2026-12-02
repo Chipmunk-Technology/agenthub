@@ -52,7 +52,7 @@ export async function FilesTab({ ws, timezone, userId, query }: TabProps) {
   );
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[1fr_260px]">
+    <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
       <div>
         <div className="mb-4 flex flex-wrap gap-2">
           {CORE_FILES.map((p) => chip(p, `${FILE_INFO[p].title} · ${p}`))}
@@ -127,7 +127,7 @@ export function SkillsTab({ ws, query }: TabProps) {
   const agentId = ws.agent.id;
   const editing = ws.skills.find((k) => k.name === query.skill);
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-3">
         {ws.skills.length === 0 && <Empty>技能書還是空的。在右邊寫下第一項技能。</Empty>}
         {ws.skills.map((skill) => (
@@ -229,7 +229,7 @@ const hhmm = (minute: number) => `${String(Math.floor(minute / 60)).padStart(2, 
 export function ScheduleTab({ ws, timezone }: TabProps) {
   const agentId = ws.agent.id;
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2">
       <ActionForm action={saveHours} className="card space-y-4">
         <div>
           <h3 className="font-semibold">工作時段</h3>
@@ -240,7 +240,7 @@ export function ScheduleTab({ ws, timezone }: TabProps) {
           {WEEKDAYS.map((label, weekday) => {
             const window = ws.hours.find((h) => h.weekday === weekday);
             return (
-              <div key={weekday} className="flex items-center gap-3 rounded-2xl bg-page px-4 py-2.5 text-sm">
+              <div key={weekday} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-page px-4 py-2.5 text-sm">
                 <label className="flex w-24 items-center gap-2 font-medium">
                   <input type="checkbox" name={`on${weekday}`} defaultChecked={Boolean(window)} className="size-4 accent-ink" />
                   {label}
@@ -450,7 +450,7 @@ export function GrowthTab({ ws, timezone }: TabProps) {
   const milestones = ws.journal.filter((j) => ["proposal_approved", "task_rated", "memory_updated", "reflection"].includes(j.type));
   return (
     <div className="space-y-8">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
         {stats.map(([label, value, tone]) => (
           <div key={label} className={`rounded-[22px] px-5 py-4 ${tone}`}>
             <p className="text-xs text-fg/60">{label}</p>
@@ -482,7 +482,7 @@ export function GrowthTab({ ws, timezone }: TabProps) {
 export function ConnectTab({ ws, timezone }: TabProps) {
   const agentId = ws.agent.id;
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-4">
         <div className="card">
           <h3 className="font-semibold">外部工具（MCP）</h3>
@@ -626,7 +626,7 @@ export function SettingsTab({ ws }: TabProps) {
   const pending = grants.filter((g) => g.status === "pending");
   const approved = grants.filter((g) => g.status === "approved");
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2">
       <ActionForm action={updateAgent} className="card space-y-4">
         <h3 className="font-semibold">基本設定</h3>
         <input type="hidden" name="agentId" value={agent.id} />
