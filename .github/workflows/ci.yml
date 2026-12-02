@@ -39,7 +39,7 @@ jobs:
       - name: Secret scan (gitleaks)
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source /repo --no-banner --redact
       # First run of this step is also its first test: if it flags findings we cannot fix, narrow it with a .trivyignore.
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@0.36.0
         with:
           scan-type: fs
           scanners: vuln,secret,misconfig
@@ -74,7 +74,11 @@ jobs:
           done
           echo "web never became healthy"; docker compose logs; exit 1
       - name: Metrics endpoint answers with the token
-        run: docker compose exec -T web node -e "fetch('http://localhost:3000/api/metrics',{headers:{authorization:'Bearer '+process.env.METRICS_TOKEN}}).then((r)=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"
+        run: |
+          docker compose exec -T web node -e "
+            fetch('http://localhost:3000/api/metrics', { headers: { authorization: 'Bearer ' + process.env.METRICS_TOKEN } })
+              .then(async (r) => { console.log('status', r.status, 'token set:', Boolean(process.env.METRICS_TOKEN)); console.log((await r.text()).slice(0, 300)); process.exit(r.status === 200 ? 0 : 1); })
+              .catch((e) => { console.error(e); process.exit(1); })"
       - name: Backup, then restore into a scratch database
         run: |
           docker compose exec -T backup sh /scripts/backup-loop.sh once
