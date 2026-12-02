@@ -19,7 +19,7 @@ const ALLOWED = [
   { file: "src/components/sidebar.tsx", why: "the logo mark" },
   { file: "src/components/agent-art.tsx", why: "generated decorative artwork, colours come from the agent id" },
   { file: "src/app/manifest.ts", why: "browser metadata: the window and splash colour of the installed app" },
-  { file: "src/app/layout.tsx", why: "browser theme colour metadata and the pre-paint script" },
+  { file: "src/app/[locale]/layout.tsx", why: "browser theme colour metadata and the pre-paint script" },
 ];
 
 const HEX = /#[0-9a-fA-F]{3,8}\b/;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { useT } from "@/i18n/client";
 
 /**
  * Installing AgentHub on a phone or computer. <PwaRegister /> sits in the root layout: it registers the service worker
@@ -56,25 +57,24 @@ const subscribe = (fn: () => void) => {
 };
 
 export function InstallApp() {
+  const t = useT();
   const current = useSyncExternalStore(subscribe, mode, () => "none" as Mode);
 
   if (current === "none") return null;
   return (
     <div className="card max-w-xl space-y-3">
-      <h2 className="font-semibold">安裝 AgentHub</h2>
-      {current === "installed" && <p className="text-sm text-muted">已安裝：你現在用的就是安裝版。</p>}
+      <h2 className="font-semibold">{t("install.title")}</h2>
+      {current === "installed" && <p className="text-sm text-muted">{t("install.installed")}</p>}
       {current === "prompt" && (
         <>
-          <p className="text-sm text-muted">加到主畫面或桌面，之後像一般 App 一樣開啟，不用瀏覽器的網址列。</p>
+          <p className="text-sm text-muted">{t("install.prompt")}</p>
           <button className="btn btn-dark" onClick={() => void offer?.prompt()}>
-            安裝
+            {t("install.install")}
           </button>
         </>
       )}
       {current === "ios" && (
-        <p className="text-sm text-muted">
-          在 Safari 點下方的「分享」按鈕，選「加入主畫面」。iPhone 要先加入主畫面，之後才能收到通知。
-        </p>
+        <p className="text-sm text-muted">{t("install.ios")}</p>
       )}
     </div>
   );

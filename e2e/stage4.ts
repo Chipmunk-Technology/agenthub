@@ -35,9 +35,9 @@ async function main() {
   mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ channel: "msedge" });
   const viewport = { width: 1440, height: 900 };
-  const alice = await (await browser.newContext({ viewport })).newPage();
-  const bob = await (await browser.newContext({ viewport })).newPage();
-  const admin = await (await browser.newContext({ viewport })).newPage();
+  const alice = await (await browser.newContext({ locale: "zh-HK", viewport })).newPage();
+  const bob = await (await browser.newContext({ locale: "zh-HK", viewport })).newPage();
+  const admin = await (await browser.newContext({ locale: "zh-HK", viewport })).newPage();
   const n = stamp % 10000;
 
   await register(alice, "Alice");

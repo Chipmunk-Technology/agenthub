@@ -1,6 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useT } from "@/i18n/client";
+import type { MessageKey } from "@/i18n/messages";
+import { LanguageSwitcher } from "./language-switcher";
 
 /**
  * Appearance preferences. Saved in this browser (localStorage) and applied at once; the same values are
@@ -10,27 +13,11 @@ import { useSyncExternalStore } from "react";
 const KEY = "agenthub-prefs";
 type Prefs = { transparency: string; contrast: string; glass: string };
 
-const FIELDS: { key: keyof Prefs; label: string; hint: string; options: [string, string][] }[] = [
-  {
-    key: "transparency",
-    label: "透明度",
-    hint: "降低透明度會把半透明的面板變成實心，文字更清楚。",
-    options: [["auto", "跟隨系統"], ["normal", "標準"], ["reduced", "降低透明度"]],
-  },
-  {
-    key: "contrast",
-    label: "對比",
-    hint: "提高對比會加深邊框、加亮次要文字。",
-    options: [["auto", "跟隨系統"], ["normal", "標準"], ["more", "提高對比"]],
-  },
-  {
-    key: "glass",
-    label: "玻璃效果",
-    hint: "手機預設用較輕的效果以省電。完整效果最漂亮，實心最省資源。",
-    options: [["auto", "自動"], ["full", "完整"], ["lite", "精簡"], ["solid", "實心"]],
-  },
+const FIELDS: { key: keyof Prefs; options: string[] }[] = [
+  { key: "transparency", options: ["auto", "normal", "reduced"] },
+  { key: "contrast", options: ["auto", "normal", "more"] },
+  { key: "glass", options: ["auto", "full", "lite", "solid"] },
 ];
-
 const DEFAULTS: Prefs = { transparency: "auto", contrast: "auto", glass: "auto" };
 
 // localStorage as an external store: the server renders the defaults, the browser then shows what is saved, without a hydration mismatch.
@@ -57,6 +44,7 @@ function apply(key: keyof Prefs, value: string) {
 }
 
 export function AppearanceSettings() {
+  const t = useT();
   const raw = useSyncExternalStore(subscribe, snapshot, () => "{}");
   const prefs: Prefs = { ...DEFAULTS, ...(JSON.parse(raw) as Partial<Prefs>) };
 
@@ -67,20 +55,21 @@ export function AppearanceSettings() {
 
   return (
     <div className="card max-w-xl space-y-4">
-      <h2 className="font-semibold">外觀</h2>
+      <h2 className="font-semibold">{t("appearance.title")}</h2>
+      <LanguageSwitcher />
       {FIELDS.map((f) => (
         <div key={f.key}>
           <label className="label" htmlFor={`pref-${f.key}`}>
-            {f.label}
+            {t(`appearance.${f.key}.label` as MessageKey)}
           </label>
           <select id={`pref-${f.key}`} className="input" value={prefs[f.key]} onChange={(e) => change(f.key, e.target.value)}>
-            {f.options.map(([value, label]) => (
+            {f.options.map((value) => (
               <option key={value} value={value}>
-                {label}
+                {t(`appearance.${f.key}.${value}` as MessageKey)}
               </option>
             ))}
           </select>
-          <p className="mt-1 text-xs text-muted">{f.hint}</p>
+          <p className="mt-1 text-xs text-muted">{t(`appearance.${f.key}.hint` as MessageKey)}</p>
         </div>
       ))}
     </div>

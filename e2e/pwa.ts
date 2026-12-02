@@ -10,7 +10,7 @@ import { BASE, register, see, stamp } from "./lib";
 
 async function main() {
   const browser = await chromium.launch({ channel: "msedge" });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const context = await browser.newContext({ locale: "zh-HK", viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
 
   // --- Manifest and icons ---
@@ -34,6 +34,9 @@ async function main() {
   await page.waitForFunction(() => navigator.serviceWorker.ready.then(() => true));
   await page.reload();
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null, undefined, { timeout: 15_000 });
+  // The worker fetches the English offline page too; that must not switch a Chinese visitor to English (it once did).
+  const language = (await context.cookies()).find((c) => c.name === "NEXT_LOCALE")?.value;
+  if (language !== "zh-Hant") throw new Error(`the language cookie changed to ${language} behind the visitor's back`);
   for (const path of ["/chat", "/tasks", "/directory", "/settings", "/settings/security"]) {
     await page.goto(`${BASE}${path}`);
     await page.waitForLoadState("networkidle");
@@ -52,7 +55,7 @@ async function main() {
     }
     return out;
   });
-  const allowed = (path: string) => path === "/offline" || path.startsWith("/_next/static/") || path.startsWith("/icons/");
+  const allowed = (path: string) => path === "/offline" || path === "/en/offline" || path.startsWith("/_next/static/") || path.startsWith("/icons/");
   const offenders = cached.filter((c) => !allowed(c.path) || c.cache !== "agenthub-static-v1");
   if (offenders.length) throw new Error(`the service worker cached things it must not: ${JSON.stringify(offenders.slice(0, 5))}`);
   if (!cached.some((c) => c.path === "/offline")) throw new Error("the offline page was not cached");

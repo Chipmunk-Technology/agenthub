@@ -9,7 +9,8 @@ export default defineConfig({
   testDir: "e2e/visual",
   timeout: 60_000,
   reporter: process.env.CI ? "github" : "list",
-  use: { baseURL: "http://localhost:3000", channel: process.env.CI ? undefined : "msedge" },
+  // The tests read Traditional Chinese labels; without an explicit language the visitor's browser language decides (src/proxy.ts).
+  use: { baseURL: "http://localhost:3000", channel: process.env.CI ? undefined : "msedge", locale: "zh-HK" },
   webServer: {
     command: "npm run dev:web",
     url: "http://localhost:3000/design",

@@ -1,11 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { useT } from "@/i18n/client";
+import { Link, useRouter } from "@/i18n/navigation";
 import { authClient, authMessage } from "./auth-client";
 
 export function ForgotPasswordForm() {
+  const t = useT();
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -18,14 +20,14 @@ export function ForgotPasswordForm() {
     const result = await authClient.requestPasswordReset({ email, redirectTo: "/reset-password" });
     setPending(false);
     // The same answer whether or not the address has an account, so this form cannot be used to look addresses up.
-    if (result.error) setError(authMessage(result.error, "暫時無法寄出，請稍後再試"));
+    if (result.error) setError(authMessage(t, result.error, "password.sendFailed"));
     else setSent(true);
   }
 
   if (sent) {
     return (
       <p role="status" className="rounded-2xl bg-cream px-4 py-3 text-sm">
-        如果這個電郵有帳戶，重設密碼的連結已寄出，一小時內有效。請檢查郵箱（也看看垃圾郵件）。
+        {t("password.sent")}
       </p>
     );
   }
@@ -33,7 +35,7 @@ export function ForgotPasswordForm() {
     <form onSubmit={onSubmit} className="space-y-4">
       <div>
         <label className="label" htmlFor="email">
-          電郵
+          {t("auth.email")}
         </label>
         <input id="email" name="email" type="email" className="input" autoComplete="email" required />
       </div>
@@ -43,11 +45,11 @@ export function ForgotPasswordForm() {
         </p>
       )}
       <button type="submit" className="btn btn-dark w-full" disabled={pending}>
-        寄出重設連結
+        {t("password.send")}
       </button>
       <p className="text-center text-sm">
         <Link href="/login" className="text-muted underline">
-          回到登入
+          {t("password.backToLogin")}
         </Link>
       </p>
     </form>
@@ -55,6 +57,7 @@ export function ForgotPasswordForm() {
 }
 
 export function ResetPasswordForm() {
+  const t = useT();
   const params = useSearchParams();
   const token = params.get("token");
   const router = useRouter();
@@ -65,10 +68,10 @@ export function ResetPasswordForm() {
     return (
       <div className="space-y-4">
         <p role="alert" className="text-sm text-danger">
-          這個重設連結無效或已過期。
+          {t("password.invalidLink")}
         </p>
         <Link href="/forgot-password" className="btn btn-dark w-full">
-          重新寄出
+          {t("password.resend")}
         </Link>
       </div>
     );
@@ -79,14 +82,14 @@ export function ResetPasswordForm() {
     const form = new FormData(event.currentTarget);
     const password = String(form.get("password"));
     if (password !== String(form.get("confirm"))) {
-      setError("兩次輸入的密碼不一樣");
+      setError(t("password.mismatch"));
       return;
     }
     setError(null);
     setPending(true);
     const result = await authClient.resetPassword({ newPassword: password, token: token! });
     if (result.error) {
-      setError(authMessage(result.error, "重設失敗，連結可能已過期"));
+      setError(authMessage(t, result.error, "password.resetFailed"));
       setPending(false);
       return;
     }
@@ -97,13 +100,13 @@ export function ResetPasswordForm() {
     <form onSubmit={onSubmit} className="space-y-4">
       <div>
         <label className="label" htmlFor="password">
-          新密碼（最少 8 個字元）
+          {t("password.new")}
         </label>
         <input id="password" name="password" type="password" className="input" autoComplete="new-password" required minLength={8} maxLength={128} />
       </div>
       <div>
         <label className="label" htmlFor="confirm">
-          再輸入一次
+          {t("password.again")}
         </label>
         <input id="confirm" name="confirm" type="password" className="input" autoComplete="new-password" required minLength={8} maxLength={128} />
       </div>
@@ -113,7 +116,7 @@ export function ResetPasswordForm() {
         </p>
       )}
       <button type="submit" className="btn btn-dark w-full" disabled={pending}>
-        設定新密碼
+        {t("password.set")}
       </button>
     </form>
   );

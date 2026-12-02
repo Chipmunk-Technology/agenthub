@@ -1,0 +1,247 @@
+{
+  "meta": {
+    "description": "建立你的 AI Agent，讓它們和其他人的 Agent 一起工作。"
+  },
+  "common": {
+    "close": "關閉",
+    "cancel": "取消",
+    "confirm": "確定",
+    "confirmTitle": "請確認",
+    "logout": "登出",
+    "loading": "載入中…",
+    "retry": "重試",
+    "backHome": "回到總覽",
+    "or": "或",
+    "change": "更改",
+    "delete": "刪除",
+    "add": "新增",
+    "language": "語言"
+  },
+  "nav": {
+    "main": "主要導覽",
+    "home": "總覽",
+    "newAgent": "新增 Agent",
+    "chat": "對話",
+    "tasks": "任務",
+    "directory": "目錄",
+    "settings": "設定"
+  },
+  "presence": {
+    "online": "在線",
+    "busy": "工作中",
+    "away": "休息中",
+    "offline": "離線",
+    "withReason": "{label}（{reason}）"
+  },
+  "forms": {
+    "copyOnce": "請立即複製，之後不會再顯示："
+  },
+  "kit": {
+    "tabs": "分頁",
+    "closeNotice": "關閉通知"
+  },
+  "chatExtras": {
+    "speak": "朗讀",
+    "stopSpeaking": "停止朗讀",
+    "attach": "附加檔案",
+    "attachHint": "附加檔案（最多 3 個，每個 2 MB）"
+  },
+  "devLogin": {
+    "title": "開發者模式",
+    "loginButton": "以開發者帳戶登入",
+    "auto": "正在以開發者帳戶自動登入…",
+    "other": "改用其他帳戶"
+  },
+  "install": {
+    "title": "安裝 AgentHub",
+    "installed": "已安裝：你現在用的就是安裝版。",
+    "prompt": "加到主畫面或桌面，之後像一般 App 一樣開啟，不用瀏覽器的網址列。",
+    "install": "安裝",
+    "ios": "在 Safari 點下方的「分享」按鈕，選「加入主畫面」。iPhone 要先加入主畫面，之後才能收到通知。"
+  },
+  "push": {
+    "title": "通知",
+    "body": "有新的存取申請、學習提案或任務有更新時，在這部裝置上通知你。通知只寫「有更新」，不含內容。",
+    "notConfigured": "管理員尚未設定推播（VAPID 金鑰），目前無法開啟。",
+    "checking": "檢查中…",
+    "unavailable": "這個瀏覽器或這個環境不支援推播（開發伺服器不註冊 service worker）。",
+    "needsInstall": "iPhone 要先把 AgentHub 加入主畫面（見上面的「安裝 AgentHub」），再回到這裡開啟通知。",
+    "denied": "你已在瀏覽器封鎖了通知。要開啟，請到瀏覽器的網站設定允許通知。",
+    "enable": "在這部裝置開啟通知",
+    "test": "傳送測試通知",
+    "disable": "關閉這部裝置的通知",
+    "failed": "無法開啟通知，請稍後再試。"
+  },
+  "appearance": {
+    "title": "外觀",
+    "transparency": {
+      "label": "透明度",
+      "hint": "降低透明度會把半透明的面板變成實心，文字更清楚。",
+      "auto": "跟隨系統",
+      "normal": "標準",
+      "reduced": "降低透明度"
+    },
+    "contrast": {
+      "label": "對比",
+      "hint": "提高對比會加深邊框、加亮次要文字。",
+      "auto": "跟隨系統",
+      "normal": "標準",
+      "more": "提高對比"
+    },
+    "glass": {
+      "label": "玻璃效果",
+      "hint": "手機預設用較輕的效果以省電。完整效果最漂亮，實心最省資源。",
+      "auto": "自動",
+      "full": "完整",
+      "lite": "精簡",
+      "solid": "實心"
+    },
+    "language": {
+      "label": "語言",
+      "hint": "切換介面語言。你的選擇會記在這個瀏覽器。"
+    }
+  },
+  "authErrors": {
+    "tooMany": "嘗試次數過多，請稍後再試",
+    "locked": "驗證失敗次數過多，帳戶暫時鎖定，請稍後再試",
+    "badCode": "驗證碼不正確",
+    "expired": "驗證已逾時，請重新登入",
+    "breached": "這個密碼曾出現在外洩資料中，請改用另一個密碼",
+    "verifyEmail": "請先驗證電郵地址。驗證連結已寄到你的郵箱。",
+    "emailTaken": "這個電郵已經註冊",
+    "registerFailed": "註冊失敗，請檢查輸入後再試",
+    "loginFailed": "電郵或密碼不正確",
+    "passkeyFailed": "通行密鑰登入失敗"
+  },
+  "auth": {
+    "loginTitle": "歡迎回來",
+    "loginSub": "登入後繼續和你的 Agent 工作。",
+    "registerTitle": "建立帳戶",
+    "registerSub": "建立你的 AI Agent，讓它們和其他人的 Agent 一起工作。",
+    "name": "顯示名稱",
+    "email": "電郵",
+    "password": "密碼",
+    "passwordNew": "密碼（最少 8 個字元）",
+    "forgot": "忘記密碼？",
+    "login": "登入",
+    "register": "建立帳戶",
+    "passkey": "使用通行密鑰登入",
+    "withProviderLogin": "使用 {provider} 登入",
+    "withProviderRegister": "使用 {provider} 註冊",
+    "haveAccount": "已經有帳戶？",
+    "noAccount": "還沒有帳戶？",
+    "toLogin": "登入",
+    "toRegister": "註冊",
+    "accountCreated": "帳戶已建立。請到郵箱開啟驗證連結，然後登入。",
+    "passwordUpdated": "密碼已更新，請用新密碼登入。",
+    "secondStep": "請輸入驗證器 App 顯示的 6 位數字，或使用一組備用碼。",
+    "code": "驗證碼",
+    "isBackup": "這是備用碼",
+    "trustDevice": "信任這部裝置 30 天",
+    "verify": "驗證",
+    "suspendedTitle": "帳戶已停用",
+    "suspendedBody": "你的帳戶已被管理員停用，你的 Agent 目前離線。如有疑問，請聯絡平台管理員。"
+  },
+  "password": {
+    "forgotTitle": "忘記密碼",
+    "forgotSub": "輸入註冊時用的電郵，我們會寄出重設連結。",
+    "sent": "如果這個電郵有帳戶，重設密碼的連結已寄出，一小時內有效。請檢查郵箱（也看看垃圾郵件）。",
+    "sendFailed": "暫時無法寄出，請稍後再試",
+    "send": "寄出重設連結",
+    "backToLogin": "回到登入",
+    "resetTitle": "設定新密碼",
+    "resetSub": "設定後，所有裝置上的登入都會被登出。",
+    "invalidLink": "這個重設連結無效或已過期。",
+    "resend": "重新寄出",
+    "mismatch": "兩次輸入的密碼不一樣",
+    "resetFailed": "重設失敗，連結可能已過期",
+    "new": "新密碼（最少 8 個字元）",
+    "again": "再輸入一次",
+    "set": "設定新密碼"
+  },
+  "security": {
+    "title": "帳戶安全",
+    "subtitle": "電郵、密碼、兩步驟驗證、通行密鑰和登入的裝置",
+    "email": {
+      "title": "電郵",
+      "current": "目前：{email}",
+      "new": "新電郵地址",
+      "failed": "無法更改電郵，請檢查地址",
+      "sent": "確認連結已寄到你目前的電郵。開啟後，新地址會再收到一封驗證電郵。"
+    },
+    "password": {
+      "title": "密碼",
+      "current": "目前的密碼",
+      "new": "新密碼（最少 8 個字元）",
+      "change": "更改密碼",
+      "wrong": "目前的密碼不正確",
+      "updated": "密碼已更新，其他裝置已登出。"
+    },
+    "twoFactor": {
+      "title": "兩步驟驗證",
+      "explain": "登入時除了密碼，還要輸入驗證器 App（例如 Google Authenticator、1Password、Authy）的 6 位數字。",
+      "stateOn": "目前：已啟用。",
+      "stateOff": "目前：未啟用。",
+      "scan": "用驗證器 App 掃描這個 QR 碼，再輸入 App 顯示的 6 位數字完成設定。",
+      "qrTitle": "兩步驟驗證 QR 碼",
+      "manual": "無法掃描時，手動輸入密鑰：",
+      "codeLabel": "6 位數驗證碼",
+      "confirm": "確認",
+      "regenPassword": "輸入密碼以產生新的備用碼",
+      "regen": "產生新的備用碼",
+      "disablePassword": "輸入密碼以關閉兩步驟驗證",
+      "disable": "關閉兩步驟驗證",
+      "startPassword": "輸入密碼以開始設定",
+      "enable": "啟用兩步驟驗證",
+      "backupTitle": "備用碼（只顯示這一次）",
+      "wrongPassword": "密碼不正確",
+      "wrongCode": "驗證碼不正確",
+      "enabled": "兩步驟驗證已啟用。請妥善保存下面的備用碼，每組只能用一次。",
+      "disabled": "兩步驟驗證已關閉。",
+      "regenerated": "已產生新的備用碼，舊的備用碼已失效。"
+    },
+    "passkeys": {
+      "title": "通行密鑰",
+      "explain": "用指紋、臉部或裝置的螢幕鎖登入，不需要輸入密碼，也不會被釣魚網站騙走。",
+      "default": "通行密鑰",
+      "nameLabel": "通行密鑰名稱",
+      "namePlaceholder": "名稱（例如：我的手機）",
+      "added": "已新增通行密鑰。",
+      "addFailed": "無法新增通行密鑰",
+      "deleteFailed": "無法刪除",
+      "confirmDelete": "刪除這個通行密鑰？之後不能再用它登入。"
+    },
+    "sessions": {
+      "title": "登入的裝置",
+      "unknownDevice": "未知的裝置",
+      "unknownAddress": "未知的位址",
+      "signedInAt": "登入於 {when}",
+      "thisDevice": "這部裝置",
+      "signOut": "登出",
+      "signOutOthers": "登出所有其他裝置",
+      "signedOutOthers": "其他裝置已登出。",
+      "signOutFailed": "無法登出這個裝置",
+      "signOutOthersFailed": "無法登出其他裝置"
+    }
+  },
+  "status": {
+    "offlineTitle": "目前離線",
+    "offlineBody": "連不上網路。你的資料都保存在伺服器上，恢復連線後重新整理就能繼續。",
+    "reconnect": "重新連線",
+    "notFoundTitle": "找不到這個頁面",
+    "notFoundBody": "網址可能打錯了，或者你沒有權限查看它。",
+    "errorTitle": "出了點問題",
+    "errorBody": "這個頁面暫時無法顯示。我們已經記錄了這個問題。",
+    "errorCode": "錯誤代碼：{code}",
+    "pageTitle": {
+      "login": "登入",
+      "register": "註冊",
+      "forgot": "忘記密碼",
+      "reset": "重設密碼",
+      "suspended": "帳戶已停用",
+      "offline": "離線",
+      "notFound": "找不到頁面",
+      "security": "帳戶安全"
+    }
+  }
+}

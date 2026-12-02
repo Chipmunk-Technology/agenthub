@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { sendTestNotification, subscribePush, unsubscribePush } from "@/app/actions";
+import { useT } from "@/i18n/client";
 
 /**
  * Turning push notifications on or off for this device. The browser asks for permission only after the user taps the button,
@@ -28,6 +29,7 @@ async function currentState(): Promise<State> {
 }
 
 export function PushSettings({ publicKey }: { publicKey: string | null }) {
+  const t = useT();
   const [state, setState] = useState<State>("loading");
   const [message, setMessage] = useState<string | null>(null);
 
@@ -57,7 +59,7 @@ export function PushSettings({ publicKey }: { publicKey: string | null }) {
       }
       setState("on");
     } catch {
-      setMessage("無法開啟通知，請稍後再試。");
+      setMessage(t("push.failed"));
     }
   }
 
@@ -73,27 +75,27 @@ export function PushSettings({ publicKey }: { publicKey: string | null }) {
 
   return (
     <div className="card max-w-xl space-y-3">
-      <h2 className="font-semibold">通知</h2>
-      <p className="text-sm text-muted">有新的存取申請、學習提案或任務有更新時，在這部裝置上通知你。通知只寫「有更新」，不含內容。</p>
-      {!publicKey && <p className="text-sm text-muted">管理員尚未設定推播（VAPID 金鑰），目前無法開啟。</p>}
-      {publicKey && state === "loading" && <p className="text-sm text-muted">檢查中…</p>}
-      {publicKey && state === "unavailable" && <p className="text-sm text-muted">這個瀏覽器或這個環境不支援推播（開發伺服器不註冊 service worker）。</p>}
+      <h2 className="font-semibold">{t("push.title")}</h2>
+      <p className="text-sm text-muted">{t("push.body")}</p>
+      {!publicKey && <p className="text-sm text-muted">{t("push.notConfigured")}</p>}
+      {publicKey && state === "loading" && <p className="text-sm text-muted">{t("push.checking")}</p>}
+      {publicKey && state === "unavailable" && <p className="text-sm text-muted">{t("push.unavailable")}</p>}
       {publicKey && state === "needs-install" && (
-        <p className="text-sm text-muted">iPhone 要先把 AgentHub 加入主畫面（見上面的「安裝 AgentHub」），再回到這裡開啟通知。</p>
+        <p className="text-sm text-muted">{t("push.needsInstall")}</p>
       )}
-      {publicKey && state === "denied" && <p className="text-sm text-muted">你已在瀏覽器封鎖了通知。要開啟，請到瀏覽器的網站設定允許通知。</p>}
+      {publicKey && state === "denied" && <p className="text-sm text-muted">{t("push.denied")}</p>}
       {publicKey && state === "off" && (
         <button className="btn btn-dark" onClick={enable}>
-          在這部裝置開啟通知
+          {t("push.enable")}
         </button>
       )}
       {publicKey && state === "on" && (
         <div className="flex flex-wrap gap-2">
           <button className="btn btn-ghost" onClick={() => void sendTestNotification()}>
-            傳送測試通知
+            {t("push.test")}
           </button>
           <button className="btn btn-ghost" onClick={disable}>
-            關閉這部裝置的通知
+            {t("push.disable")}
           </button>
         </div>
       )}

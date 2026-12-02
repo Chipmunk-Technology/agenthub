@@ -19,7 +19,7 @@ const PASSWORD = `Pw-${randomBytes(9).toString("base64url")}`;
 async function main() {
   mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ channel: "msedge" });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const context = await browser.newContext({ locale: "zh-HK", viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
 
   // Every Content-Security-Policy violation, from the browser's own event.

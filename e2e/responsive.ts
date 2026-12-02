@@ -41,7 +41,7 @@ async function measure(page: Page) {
 }
 
 const browser = await chromium.launch({ channel: "msedge" });
-const seed = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+const seed = await (await browser.newContext({ locale: "zh-HK", viewport: { width: 1280, height: 900 } })).newPage();
 await seed.goto(`${BASE}/`);
 await see(seed.getByRole("heading", { name: "我的 Agent" }), 60_000);
 const agentHref = await seed.locator('a[href^="/agents/"]:not([href="/agents/new"])').first().getAttribute("href");
@@ -69,7 +69,7 @@ const pages = [
 let failures = 0;
 console.log("size | page | overflow px | controls | under 24 | under 44");
 for (const size of sizes) {
-  const ctx = await browser.newContext({ storageState: state, viewport: { width: size.width, height: size.height }, hasTouch: size.touch, isMobile: size.touch && size.width < 700, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ locale: "zh-HK", storageState: state, viewport: { width: size.width, height: size.height }, hasTouch: size.touch, isMobile: size.touch && size.width < 700, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   for (const [label, path] of pages) {
     await page.goto(`${BASE}${path}`);

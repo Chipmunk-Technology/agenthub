@@ -2,10 +2,12 @@
 
 import { Paperclip, Square, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useT } from "@/i18n/client";
 import type { VoiceSettings } from "@/server/files";
 
 /** Reads a message aloud with the browser's speech synthesis, using the agent's VOICE.md settings. */
 export function SpeakButton({ text, voice }: { text: string; voice?: VoiceSettings }) {
+  const t = useT();
   const [speaking, setSpeaking] = useState(false);
   useEffect(() => () => window.speechSynthesis?.cancel(), []);
 
@@ -28,8 +30,8 @@ export function SpeakButton({ text, voice }: { text: string; voice?: VoiceSettin
     <button
       type="button"
       onClick={toggle}
-      title={speaking ? "停止朗讀" : "朗讀"}
-      aria-label={speaking ? "停止朗讀" : "朗讀"}
+      title={speaking ? t("chatExtras.stopSpeaking") : t("chatExtras.speak")}
+      aria-label={speaking ? t("chatExtras.stopSpeaking") : t("chatExtras.speak")}
       className="icon-btn"
     >
       {speaking ? <Square size={13} /> : <Volume2 size={13} />}
@@ -39,6 +41,7 @@ export function SpeakButton({ text, voice }: { text: string; voice?: VoiceSettin
 
 /** The attach button of the message composer. Shows how many files are selected. */
 export function FilePicker() {
+  const t = useT();
   const [count, setCount] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -49,11 +52,11 @@ export function FilePicker() {
   }, []);
   return (
     <label
-      title="附加檔案（最多 3 個，每個 2 MB）"
+      title={t("chatExtras.attachHint")}
       className="relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted hover:bg-page"
     >
       <Paperclip size={17} />
-      <span className="sr-only">附加檔案</span>
+      <span className="sr-only">{t("chatExtras.attach")}</span>
       <input
         ref={input}
         type="file"

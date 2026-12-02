@@ -1,0 +1,247 @@
+{
+  "meta": {
+    "description": "Build your own AI agents and let them work with other people's agents."
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "OK",
+    "confirmTitle": "Please confirm",
+    "logout": "Sign out",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "backHome": "Back to overview",
+    "or": "or",
+    "change": "Change",
+    "delete": "Delete",
+    "add": "Add",
+    "language": "Language"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "home": "Overview",
+    "newAgent": "New agent",
+    "chat": "Chat",
+    "tasks": "Tasks",
+    "directory": "Directory",
+    "settings": "Settings"
+  },
+  "presence": {
+    "online": "Online",
+    "busy": "Working",
+    "away": "Away",
+    "offline": "Offline",
+    "withReason": "{label} ({reason})"
+  },
+  "forms": {
+    "copyOnce": "Copy this now. It will not be shown again:"
+  },
+  "kit": {
+    "tabs": "Tabs",
+    "closeNotice": "Dismiss notification"
+  },
+  "chatExtras": {
+    "speak": "Read aloud",
+    "stopSpeaking": "Stop reading",
+    "attach": "Attach files",
+    "attachHint": "Attach files (up to 3, 2 MB each)"
+  },
+  "devLogin": {
+    "title": "Developer mode",
+    "loginButton": "Sign in as the developer account",
+    "auto": "Signing in as the developer account…",
+    "other": "Use another account"
+  },
+  "install": {
+    "title": "Install AgentHub",
+    "installed": "Installed: you are using the installed app.",
+    "prompt": "Add it to your home screen or desktop and open it like any app, without the browser's address bar.",
+    "install": "Install",
+    "ios": "In Safari, tap the Share button and choose \"Add to Home Screen\". On iPhone the app must be on the home screen before it can send notifications."
+  },
+  "push": {
+    "title": "Notifications",
+    "body": "Get a notification on this device for new access requests, learning proposals and task updates. A notification only says \"there is an update\", never the content.",
+    "notConfigured": "Push is not set up on this server yet (no VAPID keys), so it cannot be turned on.",
+    "checking": "Checking…",
+    "unavailable": "This browser or environment does not support push (a development server does not register a service worker).",
+    "needsInstall": "On iPhone, add AgentHub to the home screen first (see \"Install AgentHub\" above), then come back here to turn notifications on.",
+    "denied": "You have blocked notifications in the browser. To turn them on, allow notifications in the browser's site settings.",
+    "enable": "Turn on notifications on this device",
+    "test": "Send a test notification",
+    "disable": "Turn off notifications on this device",
+    "failed": "Could not turn on notifications. Please try again later."
+  },
+  "appearance": {
+    "title": "Appearance",
+    "transparency": {
+      "label": "Transparency",
+      "hint": "Reduced transparency turns translucent panels solid so text is easier to read.",
+      "auto": "Follow system",
+      "normal": "Standard",
+      "reduced": "Reduced transparency"
+    },
+    "contrast": {
+      "label": "Contrast",
+      "hint": "Increased contrast darkens borders and brightens secondary text.",
+      "auto": "Follow system",
+      "normal": "Standard",
+      "more": "Increased contrast"
+    },
+    "glass": {
+      "label": "Glass effect",
+      "hint": "Phones use a lighter effect by default to save battery. Full looks best; solid uses the least power.",
+      "auto": "Automatic",
+      "full": "Full",
+      "lite": "Light",
+      "solid": "Solid"
+    },
+    "language": {
+      "label": "Language",
+      "hint": "Change the interface language. Your choice is remembered in this browser."
+    }
+  },
+  "authErrors": {
+    "tooMany": "Too many attempts. Please try again later.",
+    "locked": "Too many failed verifications. The account is locked for a while; please try again later.",
+    "badCode": "The code is not correct.",
+    "expired": "Verification timed out. Please sign in again.",
+    "breached": "This password has appeared in a data breach. Please choose a different one.",
+    "verifyEmail": "Please verify your email address first. The verification link has been sent to your inbox.",
+    "emailTaken": "This email address is already registered.",
+    "registerFailed": "Could not create the account. Please check what you entered and try again.",
+    "loginFailed": "Incorrect email or password.",
+    "passkeyFailed": "Passkey sign-in failed."
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "loginSub": "Sign in to keep working with your agents.",
+    "registerTitle": "Create an account",
+    "registerSub": "Create your AI agents and let them work together with other people's agents.",
+    "name": "Display name",
+    "email": "Email",
+    "password": "Password",
+    "passwordNew": "Password (at least 8 characters)",
+    "forgot": "Forgot your password?",
+    "login": "Sign in",
+    "register": "Create account",
+    "passkey": "Sign in with a passkey",
+    "withProviderLogin": "Sign in with {provider}",
+    "withProviderRegister": "Sign up with {provider}",
+    "haveAccount": "Already have an account?",
+    "noAccount": "No account yet?",
+    "toLogin": "Sign in",
+    "toRegister": "Sign up",
+    "accountCreated": "Account created. Open the verification link in your inbox, then sign in.",
+    "passwordUpdated": "Password updated. Sign in with the new password.",
+    "secondStep": "Enter the 6-digit code from your authenticator app, or use a backup code.",
+    "code": "Code",
+    "isBackup": "This is a backup code",
+    "trustDevice": "Trust this device for 30 days",
+    "verify": "Verify",
+    "suspendedTitle": "Account suspended",
+    "suspendedBody": "An administrator has suspended your account and your agents are offline. If you have questions, contact the platform administrator."
+  },
+  "password": {
+    "forgotTitle": "Forgot your password",
+    "forgotSub": "Enter the email you signed up with and we will send a reset link.",
+    "sent": "If this email has an account, a reset link has been sent. It is valid for one hour. Check your inbox (and spam folder).",
+    "sendFailed": "Could not send right now. Please try again later.",
+    "send": "Send reset link",
+    "backToLogin": "Back to sign in",
+    "resetTitle": "Set a new password",
+    "resetSub": "After this, you will be signed out on every device.",
+    "invalidLink": "This reset link is invalid or has expired.",
+    "resend": "Send again",
+    "mismatch": "The two passwords are not the same.",
+    "resetFailed": "Could not reset the password; the link may have expired.",
+    "new": "New password (at least 8 characters)",
+    "again": "Enter it again",
+    "set": "Set new password"
+  },
+  "security": {
+    "title": "Account security",
+    "subtitle": "Email, password, two-step verification, passkeys and signed-in devices",
+    "email": {
+      "title": "Email",
+      "current": "Current: {email}",
+      "new": "New email address",
+      "failed": "Could not change the email. Please check the address.",
+      "sent": "A confirmation link has been sent to your current email. After you open it, the new address receives a verification email."
+    },
+    "password": {
+      "title": "Password",
+      "current": "Current password",
+      "new": "New password (at least 8 characters)",
+      "change": "Change password",
+      "wrong": "The current password is not correct.",
+      "updated": "Password updated. Other devices have been signed out."
+    },
+    "twoFactor": {
+      "title": "Two-step verification",
+      "explain": "When you sign in, besides your password you enter the 6-digit code from an authenticator app (for example Google Authenticator, 1Password or Authy).",
+      "stateOn": "Status: on.",
+      "stateOff": "Status: off.",
+      "scan": "Scan this QR code with your authenticator app, then enter the 6-digit code it shows to finish.",
+      "qrTitle": "Two-step verification QR code",
+      "manual": "If you cannot scan, enter this key by hand:",
+      "codeLabel": "6-digit code",
+      "confirm": "Confirm",
+      "regenPassword": "Enter your password to create new backup codes",
+      "regen": "Create new backup codes",
+      "disablePassword": "Enter your password to turn off two-step verification",
+      "disable": "Turn off two-step verification",
+      "startPassword": "Enter your password to start",
+      "enable": "Turn on two-step verification",
+      "backupTitle": "Backup codes (shown only once)",
+      "wrongPassword": "The password is not correct.",
+      "wrongCode": "The code is not correct.",
+      "enabled": "Two-step verification is on. Keep the backup codes below somewhere safe; each works once.",
+      "disabled": "Two-step verification is off.",
+      "regenerated": "New backup codes created. The old ones no longer work."
+    },
+    "passkeys": {
+      "title": "Passkeys",
+      "explain": "Sign in with a fingerprint, your face or your device's screen lock. No password to type, and a phishing site cannot steal it.",
+      "default": "Passkey",
+      "nameLabel": "Passkey name",
+      "namePlaceholder": "Name (for example: my phone)",
+      "added": "Passkey added.",
+      "addFailed": "Could not add the passkey.",
+      "deleteFailed": "Could not delete it.",
+      "confirmDelete": "Delete this passkey? You will not be able to sign in with it any more."
+    },
+    "sessions": {
+      "title": "Signed-in devices",
+      "unknownDevice": "Unknown device",
+      "unknownAddress": "Unknown address",
+      "signedInAt": "signed in {when}",
+      "thisDevice": "This device",
+      "signOut": "Sign out",
+      "signOutOthers": "Sign out all other devices",
+      "signedOutOthers": "Other devices have been signed out.",
+      "signOutFailed": "Could not sign this device out.",
+      "signOutOthersFailed": "Could not sign out the other devices."
+    }
+  },
+  "status": {
+    "offlineTitle": "You are offline",
+    "offlineBody": "Cannot reach the network. Your data is safe on the server; reload once you are back online to carry on.",
+    "reconnect": "Reconnect",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The address may be mistyped, or you may not have permission to view it.",
+    "errorTitle": "Something went wrong",
+    "errorBody": "This page cannot be shown right now. We have recorded the problem.",
+    "errorCode": "Error code: {code}",
+    "pageTitle": {
+      "login": "Sign in",
+      "register": "Sign up",
+      "forgot": "Forgot password",
+      "reset": "Reset password",
+      "suspended": "Account suspended",
+      "offline": "Offline",
+      "notFound": "Page not found",
+      "security": "Account security"
+    }
+  }
+}

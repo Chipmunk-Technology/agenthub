@@ -1,24 +1,27 @@
 import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
+import { defaultLocale, INTL_LOCALE, type Locale } from "@/i18n/config";
+import type { MessageKey } from "@/i18n/messages";
+import { getT } from "@/i18n/server";
 
 /** Presentational building blocks shared by every page. No data access here. */
 
 export const AGENT_EMOJIS = ["🤖", "🦊", "🐼", "🦉", "🐙", "🦄", "🐳", "🌵", "🚀", "🎨", "📚", "🧪", "🧭", "🎧", "🛠️", "🌙"];
 
-export const PRESENCE: Record<string, { label: string; dot: string }> = {
-  online: { label: "在線", dot: "bg-presence-online" },
-  busy: { label: "工作中", dot: "bg-presence-busy" },
-  away: { label: "休息中", dot: "bg-presence-away" },
-  offline: { label: "離線", dot: "bg-surface ring-1 ring-inset ring-presence-away" },
+export const PRESENCE: Record<string, { label: MessageKey; dot: string }> = {
+  online: { label: "presence.online", dot: "bg-presence-online" },
+  busy: { label: "presence.busy", dot: "bg-presence-busy" },
+  away: { label: "presence.away", dot: "bg-presence-away" },
+  offline: { label: "presence.offline", dot: "bg-surface ring-1 ring-inset ring-presence-away" },
 };
 
-export function PresenceLabel({ presence, reason }: { presence: string; reason?: string | null }) {
+export async function PresenceLabel({ presence, reason }: { presence: string; reason?: string | null }) {
   const p = PRESENCE[presence] ?? PRESENCE.offline;
+  const t = await getT();
   return (
     <span className="inline-flex items-center gap-1.5 text-xs text-muted">
       <span className={`size-2 rounded-full ${p.dot}`} />
-      {p.label}
-      {reason ? `（${reason}）` : ""}
+      {reason ? t("presence.withReason", { label: t(p.label), reason }) : t(p.label)}
     </span>
   );
 }
@@ -31,7 +34,7 @@ const AVATAR_SIZE = {
 };
 
 /** An agent's emoji in a circle, with its presence dot. */
-export function AgentAvatar({
+export async function AgentAvatar({
   emoji,
   presence,
   size = "md",
@@ -43,15 +46,16 @@ export function AgentAvatar({
   tone?: string;
 }) {
   const p = presence ? (PRESENCE[presence] ?? PRESENCE.offline) : null;
+  const t = await getT();
   return (
     <span className={`relative inline-flex shrink-0 items-center justify-center rounded-full ${tone} ${AVATAR_SIZE[size]}`}>
       <span aria-hidden>{emoji}</span>
       {p && (
         <span
-          title={p.label}
+          title={t(p.label)}
           className={`absolute bottom-0 right-0 size-3 rounded-full border-2 border-page ${p.dot}`}
         >
-          <span className="sr-only">{p.label}</span>
+          <span className="sr-only">{t(p.label)}</span>
         </span>
       )}
     </span>
@@ -109,28 +113,29 @@ export function Markdown({ children }: { children: string }) {
   );
 }
 
-export function PageSkeleton() {
+export async function PageSkeleton() {
+  const t = await getT();
   return (
     <div className="flex min-h-dvh flex-col md:flex-row" aria-busy>
       <div className="glass md:min-h-dvh md:w-[350px] md:rounded-r-[40px]" />
-      <div className="flex-1 p-9 text-sm text-muted">載入中…</div>
+      <div className="flex-1 p-9 text-sm text-muted">{t("common.loading")}</div>
     </div>
   );
 }
 
-export function formatDate(date: Date, timezone: string) {
-  return new Intl.DateTimeFormat("zh-HK", { timeZone: timezone, year: "numeric", month: "short", day: "numeric" }).format(date);
+export function formatDate(date: Date, timezone: string, locale: Locale = defaultLocale) {
+  return new Intl.DateTimeFormat(INTL_LOCALE[locale], { timeZone: timezone, year: "numeric", month: "short", day: "numeric" }).format(date);
 }
 
 /** Month and day only, for tight spaces. */
-export function formatDay(date: Date, timezone: string) {
-  return new Intl.DateTimeFormat("zh-HK", { timeZone: timezone, month: "short", day: "numeric" }).format(date);
+export function formatDay(date: Date, timezone: string, locale: Locale = defaultLocale) {
+  return new Intl.DateTimeFormat(INTL_LOCALE[locale], { timeZone: timezone, month: "short", day: "numeric" }).format(date);
 }
 
-export function formatTime(date: Date, timezone: string) {
-  return new Intl.DateTimeFormat("zh-HK", { timeZone: timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(date);
+export function formatTime(date: Date, timezone: string, locale: Locale = defaultLocale) {
+  return new Intl.DateTimeFormat(INTL_LOCALE[locale], { timeZone: timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(date);
 }
 
-export function formatDateTime(date: Date, timezone: string) {
-  return `${formatDate(date, timezone)} ${formatTime(date, timezone)}`;
+export function formatDateTime(date: Date, timezone: string, locale: Locale = defaultLocale) {
+  return `${formatDate(date, timezone, locale)} ${formatTime(date, timezone, locale)}`;
 }

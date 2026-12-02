@@ -4,16 +4,18 @@
 // (hashed JavaScript, CSS, fonts, icons) so the app opens faster.
 //
 // It NEVER stores pages, API responses, live-update streams, attachments, or anything else that belongs to a user.
-// The only cached URLs are /offline, /_next/static/* and /icons/*. tests prove this (e2e/security.ts).
+// The only cached URLs are /offline, /en/offline, /_next/static/* and /icons/*. tests prove this (e2e/security.ts).
 
 const CACHE = "agenthub-static-v1";
-const OFFLINE_URL = "/offline";
+// One offline page per language. Keep this list in step with src/i18n/config.ts.
+const OFFLINE_URLS = ["/offline", "/en/offline"];
+const offlineFor = (pathname) => (pathname === "/en" || pathname.startsWith("/en/") ? "/en/offline" : "/offline");
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.add(new Request(OFFLINE_URL, { cache: "reload" })))
+      .then((cache) => cache.addAll(OFFLINE_URLS.map((url) => new Request(url, { cache: "reload" }))))
       .then(() => self.skipWaiting()),
   );
 });
@@ -35,7 +37,7 @@ self.addEventListener("fetch", (event) => {
 
   // A page the network cannot reach: the offline page. Online, the page itself is never kept.
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).catch(() => caches.match(OFFLINE_URL)));
+    event.respondWith(fetch(request).catch(() => caches.match(offlineFor(url.pathname))));
     return;
   }
 

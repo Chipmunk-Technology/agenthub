@@ -4,6 +4,7 @@ import { Progress } from "@base-ui/react/progress";
 import { Tabs } from "@base-ui/react/tabs";
 import { Toast } from "@base-ui/react/toast";
 import type { ReactNode } from "react";
+import { useT } from "@/i18n/client";
 
 /**
  * Small building blocks on Base UI, styled with the design tokens. See /design for each one.
@@ -11,9 +12,10 @@ import type { ReactNode } from "react";
 
 /** Segmented control with panels. On a phone the tab row scrolls sideways instead of wrapping. */
 export function Segmented({ items, defaultValue }: { items: { value: string; label: string; content: ReactNode }[]; defaultValue?: string }) {
+  const t = useT();
   return (
     <Tabs.Root defaultValue={defaultValue ?? items[0]?.value}>
-      <Tabs.List className="glass flex max-w-full gap-1 overflow-x-auto rounded-full p-1" aria-label="分頁">
+      <Tabs.List className="glass flex max-w-full gap-1 overflow-x-auto rounded-full p-1" aria-label={t("kit.tabs")}>
         {items.map((item) => (
           <Tabs.Tab
             key={item.value}
@@ -81,6 +83,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 }
 
 function ToastList() {
+  const t = useT();
   const { toasts } = Toast.useToastManager();
   return toasts.map((toast) => (
     <Toast.Root key={toast.id} toast={toast} className="card flex items-start gap-3 p-4 shadow-lg">
@@ -88,8 +91,8 @@ function ToastList() {
         <Toast.Title className="text-sm font-semibold" />
         <Toast.Description className="text-sm text-muted" />
       </Toast.Content>
-      <Toast.Close className="btn btn-ghost min-h-9 px-3 py-1 text-xs pointer-coarse:min-h-11" aria-label="關閉通知" aria-hidden={false}>
-        關閉
+      <Toast.Close className="btn btn-ghost min-h-9 px-3 py-1 text-xs pointer-coarse:min-h-11" aria-label={t("kit.closeNotice")} aria-hidden={false}>
+        {t("common.close")}
       </Toast.Close>
     </Toast.Root>
   ));

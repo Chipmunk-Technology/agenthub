@@ -3,6 +3,7 @@
 import { AlertDialog } from "@base-ui/react/alert-dialog";
 import { Dialog } from "@base-ui/react/dialog";
 import type { ReactNode } from "react";
+import { useT } from "@/i18n/client";
 
 /**
  * Overlays on Base UI (focus is trapped and restored, Esc closes, the page behind is inert, screen readers get the title).
@@ -34,6 +35,7 @@ export function Overlay({
   description?: string;
   children: ReactNode;
 }) {
+  const t = useT();
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -43,7 +45,7 @@ export function Overlay({
           <Dialog.Title className="h1 text-xl">{title}</Dialog.Title>
           {description && <Dialog.Description className="sub">{description}</Dialog.Description>}
           <div className="mt-4">{children}</div>
-          <Dialog.Close className="btn btn-ghost mt-4 w-full">關閉</Dialog.Close>
+          <Dialog.Close className="btn btn-ghost mt-4 w-full">{t("common.close")}</Dialog.Close>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
@@ -55,7 +57,7 @@ export function ConfirmDialog({
   open,
   onOpenChange,
   message,
-  confirmLabel = "確定",
+  confirmLabel,
   onConfirm,
 }: {
   open: boolean;
@@ -64,20 +66,21 @@ export function ConfirmDialog({
   confirmLabel?: string;
   onConfirm: () => void;
 }) {
+  const t = useT();
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
         <AlertDialog.Backdrop className={BACKDROP} />
         <AlertDialog.Popup className={POPUP} initialFocus={false}>
           <Handle />
-          <AlertDialog.Title className="h1 text-xl">請確認</AlertDialog.Title>
+          <AlertDialog.Title className="h1 text-xl">{t("common.confirmTitle")}</AlertDialog.Title>
           <AlertDialog.Description className="sub text-fg">{message}</AlertDialog.Description>
           <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <AlertDialog.Close className="btn btn-ghost" autoFocus>
-              取消
+              {t("common.cancel")}
             </AlertDialog.Close>
             <button type="button" className="btn btn-dark" onClick={onConfirm}>
-              {confirmLabel}
+              {confirmLabel ?? t("common.confirm")}
             </button>
           </div>
         </AlertDialog.Popup>

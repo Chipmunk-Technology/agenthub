@@ -17,7 +17,7 @@
     "rotate-key": "tsx --env-file-if-exists=.env.local scripts/rotate-key.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "tsx e2e/smoke.ts && tsx e2e/stage4.ts",
+    "e2e": "tsx e2e/smoke.ts && tsx e2e/stage4.ts && tsx e2e/i18n.ts && tsx e2e/responsive.ts",
     "e2e:prod": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/e2e-prod.ps1"
   },
   "dependencies": {

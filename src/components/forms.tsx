@@ -13,6 +13,7 @@ import {
   type ReactNode,
 } from "react";
 import type { ActionState } from "@/app/actions";
+import { useT } from "@/i18n/client";
 import { ConfirmDialog } from "./overlay";
 
 type Action = (prev: ActionState, formData: FormData) => Promise<ActionState>;
@@ -37,6 +38,7 @@ export function ActionForm({
   /** Enter submits, Shift+Enter adds a line. For chat-style inputs. */
   submitOnEnter?: boolean;
 }) {
+  const t = useT();
   const [state, dispatch, pending] = useActionState(action, {});
   const ref = useRef<HTMLFormElement>(null);
 
@@ -72,7 +74,7 @@ export function ActionForm({
       )}
       {state.secret && (
         <div role="status" className="mt-3 rounded-2xl bg-cream px-4 py-3 text-sm">
-          <p className="font-medium">請立即複製，之後不會再顯示：</p>
+          <p className="font-medium">{t("forms.copyOnce")}</p>
           <code className="mt-1 block select-all break-all font-mono text-xs">{state.secret}</code>
         </div>
       )}
