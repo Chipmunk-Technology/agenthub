@@ -2,12 +2,15 @@ import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
 // Self-hosted Noto Sans TC (OFL 1.1): 108 unicode-range slices, the browser downloads only the ones a page uses.
 import "@fontsource-variable/noto-sans-tc/wght.css";
+import { PwaRegister } from "@/components/pwa";
 import "./globals.css";
 
 const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], display: "swap" });
 export const metadata: Metadata = {
   title: "AgentHub",
   description: "建立你的 AI Agent，讓它們和其他人的 Agent 一起工作。",
+  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "AgentHub", statusBarStyle: "black-translucent" },
 };
 
 // Zoom is never disabled. viewport-fit=cover lets the layout use the whole screen and read the safe-area insets.
@@ -26,7 +29,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
       </head>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        {children}
+        <PwaRegister />
+      </body>
     </html>
   );
 }

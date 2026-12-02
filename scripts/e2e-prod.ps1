@@ -1,6 +1,6 @@
 # Builds the app, starts a production server on port 3100, runs the production-only end-to-end checks, and stops the server.
 # Stop any `next dev` first: both use the .next folder.
-param([string]$Script = "e2e/security.ts")
+param([string[]]$Scripts = @("e2e/security.ts", "e2e/pwa.ts"))
 $ErrorActionPreference = "Stop"
 $env:NODE_ENV = "production"
 $env:BETTER_AUTH_URL = "http://localhost:3100"
@@ -16,8 +16,10 @@ try {
   }
   $env:NODE_ENV = "development"
   $env:E2E_BASE_URL = "http://localhost:3100"
-  npx tsx $Script
-  if ($LASTEXITCODE -ne 0) { throw "e2e failed" }
+  foreach ($script in $Scripts) {
+    npx tsx $script
+    if ($LASTEXITCODE -ne 0) { throw "e2e failed: $script" }
+  }
 } finally {
   Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match "next.*start|next-server" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 }
