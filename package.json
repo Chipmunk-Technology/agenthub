@@ -59,7 +59,7 @@
     "concurrently": "^10.0.7",
     "drizzle-kit": "^0.31.11",
     "embedded-postgres": "^18.7.0-beta.19",
-    "eslint": "^9",
+    "eslint": "^10",
     "eslint-config-next": "16.4.6",
     "playwright-core": "^1.65.1",
     "smtp-server": "^3.21.8",
