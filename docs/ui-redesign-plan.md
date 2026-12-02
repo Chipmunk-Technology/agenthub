@@ -333,6 +333,16 @@ Outfit（拉丁字母和數字，沿用）加 Noto Sans TC（中文），`font-d
 | U0.5 | 資產政策 | 不使用參考圖的照片、品牌、圖樣；背景和藝術圖自製；字型 OFL；寫入文件 |
 | U0.6 | 技術驗證 | 在 Next.js 16、Tailwind v4 上驗證：`backdrop-filter` 和 `@supports` 寫法；shadcn CLI 加 Base UI；next-intl 搭配 `next/root-params` 在實際安裝的版本上能否運作；Tailwind v4 的容器查詢；Material 3 的 large 和 extra-large 的斷點數值；`VisualViewport` 和 `interactive-widget` 在 iOS Safari 和 Android Chrome 的行為。有阻礙就停下來報告 |
 
+### U0 進度（2026-12-02）
+
+| 編號 | 狀態 | 說明 |
+| --- | --- | --- |
+| U0.1 改版前基準 | **完成** | `e2e/baseline.ts` 產生 63 張截圖（桌面 1440、平板 820、手機 390 各 21 張：登入前 4 頁、登入後 17 頁），存在 `e2e/baseline/`，已納入版本控制 |
+| U0.2 設計方向確認 | **完成** | 你已同意：深色玻璃加橙色強調色，參考圖只作風格參考；沿用現有名稱和標誌 |
+| U0.3 內容映射 | 待做 | 第 6.1 節已有對應表，查詢細節在 U4.13 |
+| U0.4 目標數值定案 | 待做 | 沿用第 9 節的初始值 |
+| U0.5 資產政策 | 待做 | 已有第 5.5 節，待寫入 README |
+| U0.6 技術驗證 | **部分** | 已確認：Next.js 16.4.6 內有 `next/root-params`，文件說明可與 Cache Components 並用（每個根參數至少要有一個靜態值），但**不能用在 Client Components、Server Actions、Route Handlers**；Tailwind 版本 4.3.3。套件庫確認（2026-12-02 查詢）：next-intl 4.16.2（支援 Next 16）、@base-ui/react 1.9.0（支援 React 19）、shadcn 4.23.1、echarts 6.1.0、@playwright/test 1.65.2（我們目前裝的 playwright-core 是 1.65.1）、@axe-core/playwright 4.14.1。**尚未實際驗證**：next-intl 在本專案組合上的實際運作、shadcn/ui 的 Base UI 版本安裝、Tailwind 容器查詢寫法、Material 3 大視窗斷點數值、`VisualViewport` 在 iOS 的行為 |
 驗收：基準截圖存檔；方向已確認；技術驗證沒有阻礙。
 
 ### U1 設計系統基礎（約 3 至 4 週）
