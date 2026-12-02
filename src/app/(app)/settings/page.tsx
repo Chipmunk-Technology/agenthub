@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { deleteAccountAction, deleteKey, saveKey, saveProfile } from "@/app/actions";
 import { AppearanceSettings } from "@/components/appearance-settings";
 import { InstallApp } from "@/components/pwa";
+import { PushSettings } from "@/components/push-settings";
 import { ActionForm, ConfirmButton, SubmitButton } from "@/components/forms";
 import { Empty, formatDate, PageSkeleton, SectionTitle, Split } from "@/components/ui";
 import { isAdmin } from "@/server/admin";
@@ -166,6 +167,10 @@ async function Settings() {
 
       <div className="mt-10">
         <InstallApp />
+      </div>
+
+      <div className="mt-10">
+        <PushSettings publicKey={process.env.VAPID_PUBLIC_KEY ?? null} />
       </div>
 
       <ActionForm action={deleteAccountAction} className="card mt-10 max-w-xl space-y-3">

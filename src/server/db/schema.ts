@@ -636,3 +636,43 @@ export const auditEvents = pgTable("audit_events", {
   target: text("target").notNull(),
   createdAt: createdAt(),
 });
+
+// ---------------------------------------------------------------------------
+// Notifications: what a user should hear about. The same rows feed the push delivery and, later, the in-app list.
+// ---------------------------------------------------------------------------
+
+export const notifications = pgTable(
+  "notifications",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    // Generic on purpose: the text may be shown on a lock screen and passes through the browser vendor's push service.
+    kind: text("kind").notNull(),
+    title: text("title").notNull(),
+    url: text("url").notNull(),
+    createdAt: createdAt(),
+    readAt: ts("read_at"),
+    // Set by the worker when it has tried to deliver this notification as a push.
+    pushedAt: ts("pushed_at"),
+  },
+  (t) => [index("notifications_user_idx").on(t.userId, t.createdAt), index("notifications_unpushed_idx").on(t.createdAt).where(sql`pushed_at is null`)],
+);
+
+/** A browser or phone that agreed to receive push notifications for a user. */
+export const pushSubscriptions = pgTable(
+  "push_subscriptions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    endpoint: text("endpoint").notNull(),
+    p256dh: text("p256dh").notNull(),
+    auth: text("auth").notNull(),
+    userAgent: text("user_agent"),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("push_subscriptions_endpoint_uq").on(t.endpoint), index("push_subscriptions_user_idx").on(t.userId)],
+);

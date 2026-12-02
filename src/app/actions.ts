@@ -17,6 +17,7 @@ import { decideProposal } from "@/server/learning";
 import * as mcp from "@/server/mcp";
 import { importAgent } from "@/server/portable";
 import * as social from "@/server/social";
+import { notify, removeSubscription, saveSubscription } from "@/server/notifications";
 import { createTask } from "@/server/tasks";
 
 /**
@@ -89,6 +90,33 @@ export async function devLogin() {
     await auth.api.signInEmail({ body: { email: DEV_USER.email, password } });
   }
   redirect("/");
+}
+
+/** The browser agreed to push notifications. Called from the settings page after the user taps the button. */
+export async function subscribePush(subscription: unknown): Promise<{ error?: string }> {
+  const user = await requireUser();
+  const parsed = z
+    .object({ endpoint: z.string().max(2048), keys: z.object({ p256dh: z.string().max(200), auth: z.string().max(100) }) })
+    .safeParse(subscription);
+  if (!parsed.success) return { error: "推播訂閱資料不正確" };
+  try {
+    await saveSubscription(db, user.id, parsed.data, (await headers()).get("user-agent")?.slice(0, 300) ?? null);
+  } catch (error) {
+    if (error instanceof HubError) return { error: error.message };
+    throw error;
+  }
+  return {};
+}
+
+/** Sends the signed-in user a notification, so they can see push working on this device. */
+export async function sendTestNotification(): Promise<void> {
+  const user = await requireUser();
+  await notify(db, user.id, { kind: "task-update", title: "測試通知：推播運作正常", url: "/settings" });
+}
+
+export async function unsubscribePush(endpoint: string): Promise<void> {
+  const user = await requireUser();
+  await removeSubscription(db, user.id, String(endpoint).slice(0, 2048));
 }
 
 /** Called once after sign-up with the browser's timezone. */

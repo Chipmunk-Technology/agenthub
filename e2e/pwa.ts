@@ -40,6 +40,10 @@ async function main() {
   }
   await page.request.get(`${BASE}/api/export`);
 
+  // --- Notifications: with a worker in control and keys configured, the switch is offered (the browser asks permission only after a tap) ---
+  await page.goto(`${BASE}/settings`);
+  await see(page.getByRole("button", { name: "在這部裝置開啟通知" }));
+
   // --- Nothing personal in any cache ---
   const cached = await page.evaluate(async () => {
     const out: { cache: string; path: string }[] = [];

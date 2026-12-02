@@ -3,6 +3,7 @@ import { agentAccess, conversationRole, requireOwnedAgent, requireVisibleAgent }
 import { db, s, type Tx } from "./db";
 import { HubError } from "./errors";
 import { emit } from "./events";
+import { notify } from "./notifications";
 import { findOrCreateDm, journal, postMessage } from "./hub";
 import { creditSkills, queueReflection, saveSkill } from "./learning";
 import { setTaskState } from "./tasks";
@@ -40,6 +41,7 @@ export async function requestAccess(tx: Tx, userId: string, agentId: string, mes
     await tx.insert(s.agentGrants).values({ agentId, granteeUserId: userId, message });
   }
   await emit({ type: "grant", users: [agent.ownerId], agentId }, tx);
+  await notify(tx, agent.ownerId, { kind: "access-request", title: "有新的存取申請", url: `/agents/${agentId}?tab=settings` });
 }
 
 async function ownedGrant(tx: Tx, ownerId: string, grantId: string) {
@@ -68,6 +70,11 @@ export async function decideGrant(
     .where(eq(s.agentGrants.id, grantId));
   await tx.insert(s.auditEvents).values({ userId: ownerId, action: `grant.${decision}`, target: grantId });
   await emit({ type: "grant", users: [grant.granteeUserId, ownerId], agentId: grant.agentId }, tx);
+  await notify(tx, grant.granteeUserId, {
+    kind: "access-decided",
+    title: decision === "approved" ? "你的存取申請已獲批准" : "你的存取申請已被拒絕",
+    url: `/agents/${grant.agentId}`,
+  });
 }
 
 /** Takes effect immediately: delivery checks read the grant on every message. */

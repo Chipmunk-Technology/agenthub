@@ -1,5 +1,6 @@
 import { pool } from "./server/db";
 import { listen } from "./server/events";
+import { deliverPending, pushConfigured } from "./server/notifications";
 import { reportError } from "./server/report-error";
 import { claimRun, executeRun } from "./server/runs";
 import { tick } from "./server/schedule";
@@ -45,10 +46,28 @@ async function pump() {
   }
 }
 
+/** Sends queued notifications as web push. One pass at a time; a no-op until VAPID keys are configured. */
+let delivering = false;
+async function deliver() {
+  if (delivering || stopping || !pushConfigured()) return;
+  delivering = true;
+  try {
+    while ((await deliverPending()) > 0 && !stopping);
+  } catch (error) {
+    reportError(error, { source: "worker", path: "push delivery" });
+  } finally {
+    delivering = false;
+  }
+}
+
 const runTick = () => tick().catch((error) => reportError(error, { source: "worker", path: "tick" }));
 
-const stopListening = listen("runs", () => void pump());
-const poll = setInterval(pump, 2000);
+const wake = () => {
+  void pump();
+  void deliver();
+};
+const stopListening = listen("runs", wake);
+const poll = setInterval(wake, 2000);
 const minute = setInterval(runTick, 60_000);
 void pump();
 void runTick();

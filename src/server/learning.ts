@@ -4,6 +4,7 @@ import { requireOwnedAgent } from "./authorize";
 import { s, type Tx } from "./db";
 import { HubError } from "./errors";
 import { emit } from "./events";
+import { notify } from "./notifications";
 import { PROPOSABLE_FILES, writeFile } from "./files";
 import { enqueueRun, journal } from "./hub";
 import { SKILL_ARCHIVE_DAYS, SKILL_STALE_DAYS } from "./limits";
@@ -82,6 +83,7 @@ export async function createProposal(
   const { ownerId, ...values } = proposal;
   const [created] = await tx.insert(s.learningProposals).values(values).returning();
   await emit({ type: "proposal", users: [ownerId], agentId: proposal.agentId }, tx);
+  await notify(tx, ownerId, { kind: "learning-proposal", title: "你的 Agent 提出了學習提案", url: `/agents/${proposal.agentId}?tab=proposals` });
   return created;
 }
 

@@ -3,6 +3,7 @@ import { conversationUserIds, type Party } from "./authorize";
 import { s, type Tx } from "./db";
 import { HubError } from "./errors";
 import { emit } from "./events";
+import { notify } from "./notifications";
 import { deliveryRefusal, enqueueRun, findOrCreateDm, postMessage } from "./hub";
 import { MAX_TASK_DEPTH } from "./limits";
 
@@ -48,6 +49,10 @@ export async function setTaskState(tx: Tx, taskId: string, to: TaskState, patch:
     { type: "task", users: await conversationUserIds(task.conversationId, tx), conversationId: task.conversationId },
     tx,
   );
+  // Tell the person who started the task when it finishes, fails, or needs them.
+  if (to === "completed" || to === "failed" || to === "input-required") {
+    await notify(tx, task.originUserId, { kind: "task-update", title: "你的任務有更新", url: "/tasks" });
+  }
   return updated;
 }
 

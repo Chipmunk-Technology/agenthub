@@ -53,3 +53,38 @@ self.addEventListener("fetch", (event) => {
   }
   // Everything else (API, attachments, event streams) is not touched: the browser handles it as if there were no worker.
 });
+
+// --- Push notifications ---------------------------------------------------------
+// The payload is only { title, url } (the server never puts content in it). Tapping the notification opens that page.
+
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    // Not JSON: show a generic notice rather than nothing (browsers require a notification for every push).
+  }
+  event.waitUntil(
+    self.registration.showNotification(typeof data.title === "string" ? data.title : "AgentHub", {
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      data: { url: typeof data.url === "string" ? data.url : "/" },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  // Same-origin paths only: a notification can never send the user to another site.
+  const raw = (event.notification.data && event.notification.data.url) || "/";
+  const target = new URL(raw, self.location.origin);
+  const url = target.origin === self.location.origin ? target.href : self.location.origin + "/";
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+      for (const client of windows) {
+        if (client.url === url && "focus" in client) return client.focus();
+      }
+      return self.clients.openWindow(url);
+    }),
+  );
+});
