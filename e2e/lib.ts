@@ -9,11 +9,12 @@ export const stamp = Date.now();
 /** Waits until the element is on screen; throws if it never appears. */
 export const see = (locator: Locator, timeout = 10_000) => locator.first().waitFor({ state: "visible", timeout });
 
-export async function register(page: Page, name: string) {
+/** `password` defaults to a fixed one; production servers reject passwords found in known breaches, so pass a random one there. */
+export async function register(page: Page, name: string, password = "correct-horse-battery") {
   await page.goto(`${BASE}/register`);
   await page.getByLabel("顯示名稱").fill(name);
   await page.getByLabel("電郵").fill(`${name.toLowerCase()}-${stamp}@example.com`);
-  await page.getByLabel(/密碼/).fill("correct-horse-battery");
+  await page.getByLabel(/密碼/).fill(password);
   await page.getByRole("button", { name: "建立帳戶" }).click();
   await page.waitForURL(`${BASE}/`);
 }

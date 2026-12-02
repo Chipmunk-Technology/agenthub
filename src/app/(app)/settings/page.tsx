@@ -53,6 +53,13 @@ async function Settings() {
             </select>
           </div>
           <SubmitButton className="btn btn-dark w-full">儲存個人資料</SubmitButton>
+          <Link href="/settings/security" className="btn btn-ghost w-full">
+            帳戶安全
+          </Link>
+          {/* A plain link: the browser downloads the zip. */}
+          <a href="/api/export" download className="btn btn-ghost w-full">
+            匯出我的資料
+          </a>
           {isAdmin(user.email) && (
             <Link href="/admin" className="btn btn-ghost w-full">
               管理員頁面

@@ -1,6 +1,9 @@
 # Production stack on a single server: docker compose --env-file .env.production up -d --build
 # Required in .env.production: DOMAIN, POSTGRES_PASSWORD, BETTER_AUTH_SECRET, ENCRYPTION_KEY.
-# Optional: ADMIN_EMAILS, SMTP_URL, EMAIL_FROM. Never set ENABLE_MOCK_PROVIDER or DEV_AUTO_LOGIN here.
+# Optional: ADMIN_EMAILS, SMTP_URL, EMAIL_FROM, ERROR_DSN (error tracker), METRICS_TOKEN (enables /api/metrics),
+# BACKUP_PING_URL, BACKUP_KEEP_DAYS, GOOGLE/GITHUB/MICROSOFT_CLIENT_ID and _SECRET (social sign-in), CSP_MODE=report-only.
+# Never set ENABLE_MOCK_PROVIDER or DEV_AUTO_LOGIN here.
+# Monitoring (error tracker, uptime, metrics): add -f docker-compose.monitoring.yml. Runbook: docs/operations-runbook.md.
 
 x-app: &app
   build: .
@@ -13,6 +16,15 @@ x-app: &app
     ADMIN_EMAILS: ${ADMIN_EMAILS:-}
     SMTP_URL: ${SMTP_URL:-}
     EMAIL_FROM: ${EMAIL_FROM:-}
+    ERROR_DSN: ${ERROR_DSN:-}
+    METRICS_TOKEN: ${METRICS_TOKEN:-}
+    CSP_MODE: ${CSP_MODE:-}
+    GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+    GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+    MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+    MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
 
 services:
   postgres:
@@ -45,10 +57,35 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+    # 503 when the database is unreachable or due runs are not being picked up (no worker).
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
 
   worker:
     <<: *app
     command: ["npm", "run", "worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # Periodic database backup. Restore check: docker compose run --rm backup sh /scripts/restore-drill.sh
+  # shortcut: backups stay on this server's volume; copy them off-server too (see docs/operations-runbook.md).
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    command: ["sh", "/scripts/backup-loop.sh"]
+    environment:
+      DATABASE_URL: postgres://agenthub:${POSTGRES_PASSWORD}@postgres:5432/agenthub
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      BACKUP_INTERVAL_HOURS: ${BACKUP_INTERVAL_HOURS:-24}
+      BACKUP_PING_URL: ${BACKUP_PING_URL:-}
+    volumes:
+      - ./scripts:/scripts:ro
+      - backups:/backups
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -70,4 +107,5 @@ services:
 
 volumes:
   pgdata:
+  backups:
   caddy_data:

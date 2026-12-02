@@ -1,5 +1,6 @@
 import { pool } from "./server/db";
 import { listen } from "./server/events";
+import { reportError } from "./server/report-error";
 import { claimRun, executeRun } from "./server/runs";
 import { tick } from "./server/schedule";
 
@@ -30,7 +31,7 @@ async function pump() {
       if (!run) break;
       active++;
       executeRun(run)
-        .catch((error) => console.error(`[worker] run ${run.id} crashed`, error))
+        .catch((error) => reportError(error, { source: "worker", path: `run ${run.id}` }))
         .finally(() => {
           active--;
           void pump();
@@ -44,7 +45,7 @@ async function pump() {
   }
 }
 
-const runTick = () => tick().catch((error) => console.error("[worker] tick failed:", brief(error)));
+const runTick = () => tick().catch((error) => reportError(error, { source: "worker", path: "tick" }));
 
 const stopListening = listen("runs", () => void pump());
 const poll = setInterval(pump, 2000);
@@ -65,5 +66,11 @@ async function shutdown() {
   await pool.end();
   process.exit(0);
 }
+// A crash is reported and then left to the container restart policy.
+process.on("uncaughtException", (error) => {
+  reportError(error, { source: "worker" });
+  setTimeout(() => process.exit(1), 1000);
+});
+process.on("unhandledRejection", (error) => reportError(error, { source: "worker" }));
 process.on("SIGINT", shutdown);
 process.on("SIGTERM", shutdown);

@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [master, main]
   pull_request:
 
 jobs:
@@ -21,3 +21,65 @@ jobs:
       # Integration tests start their own PostgreSQL (embedded-postgres), so no service container is needed.
       - run: npm test
       - run: npm run build
+
+  # Known vulnerabilities in what ships (production dependencies), and secrets committed by mistake.
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      # Development-only tools (drizzle-kit pulls an old esbuild) are not shipped, so they are not gated here.
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Secret scan (gitleaks)
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source /repo --no-banner --redact
+      # First run of this step is also its first test: if it flags findings we cannot fix, narrow it with a .trivyignore.
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scanners: vuln,secret,misconfig
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+  # Builds the real image, starts the production stack, then proves backup and restore work.
+  docker:
+    runs-on: ubuntu-latest
+    env:
+      DOMAIN: localhost
+      POSTGRES_PASSWORD: ci-postgres-password
+      BETTER_AUTH_SECRET: ci-secret-ci-secret-ci-secret-ci-secret-0123
+      ENCRYPTION_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      METRICS_TOKEN: ci-metrics-token
+      # Only to let `compose config` validate the monitoring file.
+      GLITCHTIP_SECRET_KEY: ci
+      GLITCHTIP_DB_PASSWORD: ci
+      GRAFANA_PASSWORD: ci
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config -q
+      - run: docker compose -f docker-compose.yml -f docker-compose.monitoring.yml config -q
+      - run: docker compose up -d --build web worker backup
+      - name: Wait for the web container to report healthy
+        run: |
+          for i in $(seq 1 60); do
+            status=$(docker inspect --format '{{.State.Health.Status}}' "$(docker compose ps -q web)")
+            [ "$status" = healthy ] && exit 0
+            sleep 3
+          done
+          echo "web never became healthy"; docker compose logs; exit 1
+      - name: Metrics endpoint answers with the token
+        run: docker compose exec -T web node -e "fetch('http://localhost:3000/api/metrics',{headers:{authorization:'Bearer '+process.env.METRICS_TOKEN}}).then((r)=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"
+      - name: Backup, then restore into a scratch database
+        run: |
+          docker compose exec -T backup sh /scripts/backup-loop.sh once
+          docker compose exec -T backup sh /scripts/restore-drill.sh
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down -v

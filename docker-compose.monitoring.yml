@@ -1,0 +1,94 @@
+# Monitoring stack, added to the production stack:
+#   docker compose --env-file .env.production -f docker-compose.yml -f docker-compose.monitoring.yml up -d
+# Needs, in .env.production: METRICS_TOKEN (also given to the app), GLITCHTIP_SECRET_KEY, GLITCHTIP_DB_PASSWORD, GRAFANA_PASSWORD.
+# Every web UI is bound to 127.0.0.1 only. Reach them with an SSH tunnel (ssh -L 3001:localhost:3001 server) or publish
+# one deliberately behind Caddy with authentication. Operations guide: docs/operations-runbook.md.
+#
+# NOT YET RUN: Docker was not available where this file was written. The first start is the first test.
+# Images are unpinned where I could not check a stable tag; pin them after the first successful start.
+
+services:
+  # Error tracking (GlitchTip, Sentry-compatible). The app reports to it through ERROR_DSN.
+  glitchtip-db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: glitchtip
+      POSTGRES_PASSWORD: ${GLITCHTIP_DB_PASSWORD}
+      POSTGRES_DB: glitchtip
+    # GlitchTip's partitioned tables need more locks than the default allows (GlitchTip install guide).
+    command: -c max_locks_per_transaction=512
+    volumes:
+      - glitchtip-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U glitchtip -d glitchtip"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  glitchtip:
+    image: glitchtip/glitchtip:6
+    restart: unless-stopped
+    depends_on:
+      glitchtip-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://glitchtip:${GLITCHTIP_DB_PASSWORD}@glitchtip-db:5432/glitchtip
+      SECRET_KEY: ${GLITCHTIP_SECRET_KEY}
+      GLITCHTIP_DOMAIN: http://localhost:8000
+      DEFAULT_FROM_EMAIL: ${EMAIL_FROM:-glitchtip@localhost}
+      EMAIL_URL: ${SMTP_URL:-consolemail://}
+      # Without Valkey, GlitchTip uses Postgres for its queue and cache (its low-RAM option).
+      VALKEY_URL: ""
+      SERVER_ROLE: all_in_one
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - glitchtip-uploads:/code/uploads
+
+  # Uptime monitoring, alerts, public status page. Add monitors in its UI:
+  #   HTTP  http://web:3000/api/health   (503 = database down or no worker)
+  #   Push  for the backup job (copy its URL into BACKUP_PING_URL)
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - uptime-kuma:/app/data
+
+  prometheus:
+    image: prom/prometheus:latest
+    restart: unless-stopped
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=30d"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus:/prometheus
+    secrets:
+      - metrics_token
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana-datasource.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro
+      - grafana:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3002:3000"
+
+secrets:
+  metrics_token:
+    environment: METRICS_TOKEN
+
+volumes:
+  glitchtip-db:
+  glitchtip-uploads:
+  uptime-kuma:
+  prometheus:
+  grafana:

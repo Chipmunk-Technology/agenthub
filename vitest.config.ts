@@ -13,6 +13,7 @@ export default defineConfig({
       DATABASE_URL: "postgres://postgres:postgres@localhost:54330/agenthub_test",
       ENCRYPTION_KEY: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
       ENABLE_MOCK_PROVIDER: "1",
+      BETTER_AUTH_SECRET: "test-secret-test-secret-test-secret-0123456789",
     },
   },
 });

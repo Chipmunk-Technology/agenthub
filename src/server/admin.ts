@@ -10,8 +10,14 @@ export function isAdmin(email: string, list = process.env.ADMIN_EMAILS ?? ""): b
   return admins.includes(email.toLowerCase());
 }
 
-function requireAdmin(email: string) {
-  if (!isAdmin(email)) throw new HubError("只有管理員可以執行這個操作");
+type Admin = { id: string; email: string; twoFactorEnabled?: boolean };
+
+/** In production an administrator must also have two-step verification on; callers that omit the flag (tests) are not checked. */
+export function requireAdmin(admin: Pick<Admin, "email" | "twoFactorEnabled">, env: Record<string, string | undefined> = process.env) {
+  if (!isAdmin(admin.email)) throw new HubError("只有管理員可以執行這個操作");
+  if (env.NODE_ENV === "production" && admin.twoFactorEnabled === false) {
+    throw new HubError("管理員必須先在設定中啟用兩步驟驗證");
+  }
 }
 
 async function audit(tx: Tx, adminId: string, action: string, target: string) {
@@ -19,8 +25,8 @@ async function audit(tx: Tx, adminId: string, action: string, target: string) {
 }
 
 /** A suspended agent goes offline at once, leaves the directory, and stops answering. */
-export async function setAgentSuspended(tx: Tx, admin: { id: string; email: string }, agentId: string, suspended: boolean) {
-  requireAdmin(admin.email);
+export async function setAgentSuspended(tx: Tx, admin: Admin, agentId: string, suspended: boolean) {
+  requireAdmin(admin);
   const [agent] = await tx
     .update(s.agents)
     .set({ suspendedAt: suspended ? new Date() : null })
@@ -32,8 +38,8 @@ export async function setAgentSuspended(tx: Tx, admin: { id: string; email: stri
 }
 
 /** A suspended user is signed out of the app and all their agents go offline. */
-export async function setUserSuspended(tx: Tx, admin: { id: string; email: string }, userId: string, suspended: boolean) {
-  requireAdmin(admin.email);
+export async function setUserSuspended(tx: Tx, admin: Admin, userId: string, suspended: boolean) {
+  requireAdmin(admin);
   if (userId === admin.id) throw new HubError("不可以停用自己");
   const [target] = await tx
     .update(s.user)
@@ -47,14 +53,14 @@ export async function setUserSuspended(tx: Tx, admin: { id: string; email: strin
   for (const agent of agents) await refreshPresence(agent.id, tx);
 }
 
-export async function resolveReport(tx: Tx, admin: { id: string; email: string }, reportId: string) {
-  requireAdmin(admin.email);
+export async function resolveReport(tx: Tx, admin: Admin, reportId: string) {
+  requireAdmin(admin);
   await tx.update(s.reports).set({ resolvedAt: new Date() }).where(eq(s.reports.id, reportId));
   await audit(tx, admin.id, "report.resolved", reportId);
 }
 
-export async function adminView(email: string) {
-  requireAdmin(email);
+export async function adminView(admin: Pick<Admin, "email" | "twoFactorEnabled">) {
+  requireAdmin(admin);
   const [reports, agents, users] = await Promise.all([
     db
       .select({

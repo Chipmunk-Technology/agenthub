@@ -13,14 +13,17 @@
     "db:dev": "tsx scripts/dev-db.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
+    "rotate-key": "tsx --env-file-if-exists=.env.local scripts/rotate-key.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "tsx e2e/smoke.ts && tsx e2e/stage4.ts"
+    "e2e": "tsx e2e/smoke.ts && tsx e2e/stage4.ts",
+    "e2e:prod": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/e2e-prod.ps1"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.112",
     "@ai-sdk/mcp": "^2.0.107",
     "@ai-sdk/openai": "^4.0.126",
+    "@better-auth/passkey": "^1.7.29",
     "ai": "^7.0.186",
     "better-auth": "^1.7.29",
     "cron-parser": "^5.10.7",
@@ -31,6 +34,7 @@
     "next": "16.4.6",
     "nodemailer": "^10.6.2",
     "pg": "^8.23.1",
+    "qrcode.react": "^4.2.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-markdown": "^10.1.0",

@@ -1,0 +1,25 @@
+# Alert rules. They show in the Prometheus UI (Alerts). Notifications go out through Uptime Kuma, whose
+# /api/health monitor already turns red for the first rule below; add Alertmanager only if you want these routed too.
+groups:
+  - name: agenthub
+    rules:
+      - alert: NoWorker
+        expr: agenthub_run_queue_oldest_seconds > 300
+        for: 2m
+        annotations:
+          summary: Due runs have waited over 5 minutes: the worker is down or stuck.
+      - alert: RunsFailing
+        expr: agenthub_runs_failed_last_hour > 10
+        for: 5m
+        annotations:
+          summary: More than 10 runs failed in the last hour.
+      - alert: DatabasePoolExhausted
+        expr: agenthub_db_pool_connections{state="waiting"} > 0
+        for: 5m
+        annotations:
+          summary: Requests are waiting for a database connection.
+      - alert: WebDown
+        expr: up{job="agenthub"} == 0
+        for: 2m
+        annotations:
+          summary: The web process cannot be scraped.

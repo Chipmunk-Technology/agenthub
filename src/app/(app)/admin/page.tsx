@@ -21,7 +21,14 @@ async function Admin() {
   const user = await requireUser();
   // Non-administrators get the same response as for a page that does not exist.
   if (!isAdmin(user.email)) notFound();
-  const { reports, suspendedAgents, suspendedUsers } = await adminView(user.email);
+  if (process.env.NODE_ENV === "production" && !user.twoFactorEnabled) {
+    return (
+      <p role="alert" className="card max-w-xl text-sm">
+        管理員必須先啟用兩步驟驗證。請到<Link href="/settings" className="mx-1 underline">設定</Link>啟用後再回到這裡。
+      </p>
+    );
+  }
+  const { reports, suspendedAgents, suspendedUsers } = await adminView(user);
 
   return (
     <Split
