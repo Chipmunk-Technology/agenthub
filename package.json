@@ -63,7 +63,7 @@
     "eslint-config-next": "16.4.6",
     "playwright-core": "^1.65.1",
     "smtp-server": "^3.21.8",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
